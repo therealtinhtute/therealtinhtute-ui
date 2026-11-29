@@ -122,9 +122,10 @@ test('copies the install command and opens registry setup from the Button exampl
     .click();
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
-    .toBe('pnpm dlx shadcn add @therealtinhtute/button');
+    .toBe('pnpm dlx shadcn add @tinhtute/button');
   await page.getByRole('link', { name: 'Configure the registry' }).click();
   await expect(page).toHaveURL(/\/docs#configuration$/);
+  await expect(page.getByText('"@tinhtute"', { exact: true })).toBeVisible();
   await expect(
     page.getByText('https://design.tinhtute.me/r/{name}.json', { exact: false }),
   ).toBeVisible();

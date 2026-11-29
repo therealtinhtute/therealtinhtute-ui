@@ -1,14 +1,14 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "@therealtinhtute/design",
-  "homepage": "https://therealtinhtute-design.pages.dev",
+  "name": "@tinhtute/design",
+  "homepage": "https://design.tinhtute.me",
   "items": [
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "theme-default",
       "type": "registry:theme",
       "title": "Default",
-      "description": "Default @therealtinhtute/design theme — Kumo palette with cyan primary, Archivo + Google Sans Code + Xanh Mono, light + dark.",
+      "description": "Default @tinhtute/design theme — Kumo palette with cyan primary, Archivo + Google Sans Code + Xanh Mono, light + dark.",
       "cssVars": {
         "theme": {
           "--color-background": "var(--background)",
@@ -481,7 +481,7 @@
           "type": "registry:lib"
         }
       ],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses"]
+      "registryDependencies": ["@tinhtute/third-party-licenses"]
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
@@ -491,10 +491,10 @@
       "description": "Primary action trigger with variants, sizes, shapes, icons, loading state, and LinkButton.",
       "dependencies": ["@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/loader",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/tooltip",
-        "@therealtinhtute/utils"
+        "@tinhtute/loader",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/tooltip",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -512,9 +512,9 @@
       "description": "Text input with sizes, error styling, optional Field wrapper, and password-manager ignore.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "@therealtinhtute/field",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/field",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -531,7 +531,7 @@
       "title": "Badge",
       "description": "Small status label for categorizing or highlighting content.",
       "dependencies": ["@hugeicons/react", "@hugeicons/core-free-icons"],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/badge.tsx",
@@ -548,9 +548,9 @@
       "description": "Semantic HTML table with styled rows, cells, sticky columns, and selection support.",
       "dependencies": [],
       "registryDependencies": [
-        "@therealtinhtute/checkbox",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/checkbox",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -568,9 +568,9 @@
       "description": "Single checkbox and checkbox group with optional labels, error state, and indeterminate support.",
       "dependencies": ["@base-ui/react", "@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/label",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/label",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -592,7 +592,7 @@
         "@hugeicons/core-free-icons",
         "tw-animate-css"
       ],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/dropdown-menu.tsx",
@@ -612,10 +612,10 @@
       "description": "A composable data table with sorting, selection, column visibility, and pagination, built on @tanstack/react-table.",
       "dependencies": ["@tanstack/react-table@^8.21.2"],
       "registryDependencies": [
-        "@therealtinhtute/table",
-        "@therealtinhtute/button",
-        "@therealtinhtute/checkbox",
-        "@therealtinhtute/dropdown-menu"
+        "@tinhtute/table",
+        "@tinhtute/button",
+        "@tinhtute/checkbox",
+        "@tinhtute/dropdown-menu"
       ],
       "files": [
         {
@@ -633,9 +633,9 @@
       "description": "A search input with clear button and a filter action — a reusable list-filtering pattern.",
       "dependencies": ["@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/button",
-        "@therealtinhtute/input-group",
-        "@therealtinhtute/utils"
+        "@tinhtute/button",
+        "@tinhtute/input-group",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -653,10 +653,10 @@
       "description": "A dashboard shell — sidebar navigation, stat cards, and a recent-orders data table.",
       "dependencies": ["@hugeicons/react", "@hugeicons/core-free-icons", "@tanstack/react-table"],
       "registryDependencies": [
-        "@therealtinhtute/layer-card",
-        "@therealtinhtute/button",
-        "@therealtinhtute/badge",
-        "@therealtinhtute/data-table"
+        "@tinhtute/layer-card",
+        "@tinhtute/button",
+        "@tinhtute/badge",
+        "@tinhtute/data-table"
       ],
       "files": [
         {
@@ -672,7 +672,7 @@
       "type": "registry:ui",
       "title": "Code",
       "description": "Monospace code snippets and Shiki-highlighted code blocks with mono dual themes. Adapted from Cloudflare Kumo.",
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/code.tsx",
@@ -699,7 +699,7 @@
       "title": "Collapsible",
       "description": "A composable disclosure component for showing and hiding content.",
       "dependencies": ["@base-ui/react", "@hugeicons/react", "@hugeicons/core-free-icons"],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/collapsible.tsx",
@@ -715,7 +715,7 @@
       "title": "Date Picker",
       "description": "A date selection calendar built on react-day-picker. Supports single, multiple, and range modes.",
       "dependencies": ["@hugeicons/react", "@hugeicons/core-free-icons", "react-day-picker"],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/date-picker.tsx",
@@ -731,7 +731,7 @@
       "title": "Grid",
       "description": "Responsive CSS grid layout container with preset column configurations.",
       "dependencies": [],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/grid.tsx",
@@ -747,7 +747,7 @@
       "title": "Layer Card",
       "description": "Card container for both simple surfaces and layered layouts.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/layer-card.tsx",
@@ -763,7 +763,7 @@
       "title": "Link",
       "description": "Presentational inline text link with variants, render-prop composition, and LinkProvider routing.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/link.tsx",
@@ -779,7 +779,7 @@
       "title": "Loader",
       "description": "Animated circular spinner and skeleton line for indicating loading states.",
       "dependencies": [],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/loader.tsx",
@@ -795,7 +795,7 @@
       "title": "Meter",
       "description": "Progress bar showing a measured value within a known range (e.g. quota usage).",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/meter.tsx",
@@ -811,7 +811,7 @@
       "title": "Popover",
       "description": "Accessible popup content anchored to a trigger, adapted from Cloudflare Kumo.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/popover.tsx",
@@ -827,7 +827,7 @@
       "title": "Radio",
       "description": "Radio button group for single-select choices, with optional card appearance.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/radio.tsx",
@@ -843,7 +843,7 @@
       "title": "Table of Contents",
       "description": "Presentational section navigation with an optional scrollspy hook for the active heading.",
       "dependencies": [],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/table-of-contents.tsx",
@@ -859,7 +859,7 @@
       "title": "Tabs",
       "description": "Tab navigation with segmented or underline style, built on Base UI Tabs with an animated active indicator.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/tabs.tsx",
@@ -875,7 +875,7 @@
       "title": "Text",
       "description": "Typography component for rendering text with consistent styling.",
       "dependencies": [],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/text.tsx",
@@ -891,7 +891,7 @@
       "title": "Tooltip",
       "description": "Accessible popup that shows additional information on hover or focus.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/tooltip.tsx",
@@ -908,9 +908,9 @@
       "description": "Modal dialog overlay with backdrop, adapted from Cloudflare Kumo.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "@therealtinhtute/layer-card",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/layer-card",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -928,9 +928,9 @@
       "description": "Page header block with breadcrumbs, optional title and description, and optional tabs.",
       "dependencies": [],
       "registryDependencies": [
-        "@therealtinhtute/tabs",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/tabs",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -948,10 +948,10 @@
       "description": "Accessible command palette / spotlight search overlay.",
       "dependencies": ["@base-ui/react", "@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/layer-card",
-        "@therealtinhtute/loader",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/layer-card",
+        "@tinhtute/loader",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -969,10 +969,10 @@
       "description": "Form field label with optional indicator and info tooltip.",
       "dependencies": ["@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/button",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/tooltip",
-        "@therealtinhtute/utils"
+        "@tinhtute/button",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/tooltip",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -990,9 +990,9 @@
       "description": "Placeholder shown when a list, table, or page has no content to display.",
       "dependencies": ["@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/button",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/button",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1010,10 +1010,10 @@
       "description": "Navigation breadcrumb trail with Link, Current, Separator, and Clipboard compound parts.",
       "dependencies": ["@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/button",
-        "@therealtinhtute/loader",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/button",
+        "@tinhtute/loader",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1031,10 +1031,10 @@
       "description": "Full-width message bar for informational, warning, or error notices, with an optional accent-aware CTA.",
       "dependencies": [],
       "registryDependencies": [
-        "@therealtinhtute/button",
-        "@therealtinhtute/link",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/button",
+        "@tinhtute/link",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1052,9 +1052,9 @@
       "description": "Toast notification provider and viewport with stacking, swipe-to-dismiss, and variant styles.",
       "dependencies": ["@base-ui/react", "@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/button",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/button",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1072,11 +1072,11 @@
       "description": "Responsive navigation panel with expand/collapse, peek, resize, and mobile sheet support.",
       "dependencies": ["@base-ui/react", "@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/button",
-        "@therealtinhtute/loader",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/tooltip",
-        "@therealtinhtute/utils"
+        "@tinhtute/button",
+        "@tinhtute/loader",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/tooltip",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1094,9 +1094,9 @@
       "description": "Form field wrapper that provides a label, optional description, and error display around any form control.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "@therealtinhtute/label",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/label",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1114,9 +1114,9 @@
       "description": "Single switch and switch group with optional labels, sizes, and variants.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "@therealtinhtute/field",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/field",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1134,10 +1134,10 @@
       "description": "Auto-resizing textarea with sizes, error styling, and optional Field wrapper.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "@therealtinhtute/field",
-        "@therealtinhtute/input",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/field",
+        "@tinhtute/input",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1155,12 +1155,12 @@
       "description": "Compound input with icons, addons, inline suffixes, and action buttons.",
       "dependencies": ["@hugeicons/react"],
       "registryDependencies": [
-        "@therealtinhtute/button",
-        "@therealtinhtute/field",
-        "@therealtinhtute/input",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/tooltip",
-        "@therealtinhtute/utils"
+        "@tinhtute/button",
+        "@tinhtute/field",
+        "@tinhtute/input",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/tooltip",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1178,10 +1178,10 @@
       "description": "Password/secret input that masks its value by default, reveals on click, and copies to clipboard on hover.",
       "dependencies": ["@base-ui/react", "@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/field",
-        "@therealtinhtute/input",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/field",
+        "@tinhtute/input",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1199,13 +1199,13 @@
       "description": "Dropdown for selecting a value from a list of options, with Field integration, sizes, and grouping.",
       "dependencies": ["@base-ui/react", "@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/button",
-        "@therealtinhtute/field",
-        "@therealtinhtute/input",
-        "@therealtinhtute/label",
-        "@therealtinhtute/loader",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/button",
+        "@tinhtute/field",
+        "@tinhtute/input",
+        "@tinhtute/label",
+        "@tinhtute/loader",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1223,10 +1223,10 @@
       "description": "Autocomplete input with a filterable dropdown list, single- or multi-select chips, and optional Field wrapper.",
       "dependencies": ["@base-ui/react", "@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/field",
-        "@therealtinhtute/input",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/field",
+        "@tinhtute/input",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1244,10 +1244,10 @@
       "description": "Free-form text input with an optional filtered suggestion list.",
       "dependencies": ["@base-ui/react", "@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/field",
-        "@therealtinhtute/input",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/field",
+        "@tinhtute/input",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1265,10 +1265,10 @@
       "description": "Read-only text field with a one-click copy-to-clipboard button.",
       "dependencies": ["@base-ui/react", "@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/button",
-        "@therealtinhtute/input",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/button",
+        "@tinhtute/input",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1286,10 +1286,10 @@
       "description": "Page navigation controls with page count display, page size selector, and compound or legacy APIs.",
       "dependencies": ["@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/input-group",
-        "@therealtinhtute/select",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/input-group",
+        "@tinhtute/select",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1307,11 +1307,11 @@
       "description": "Grouped toolbar controls as one compact card, with button, link, input, and input-group items.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "@therealtinhtute/button",
-        "@therealtinhtute/input",
-        "@therealtinhtute/input-group",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/button",
+        "@tinhtute/input",
+        "@tinhtute/input-group",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1329,12 +1329,12 @@
       "description": "Confirmation dialog that requires typing the resource name before deleting.",
       "dependencies": ["@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/banner",
-        "@therealtinhtute/button",
-        "@therealtinhtute/dialog",
-        "@therealtinhtute/input",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/banner",
+        "@tinhtute/button",
+        "@tinhtute/dialog",
+        "@tinhtute/input",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1351,7 +1351,7 @@
       "title": "Resource List Page",
       "description": "Page-level layout for resource lists with title, description, optional usage sidebar, and additional content.",
       "dependencies": [],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/resource-list-page.tsx",
@@ -1368,9 +1368,9 @@
       "description": "Low-level Apache ECharts wrapper with shared palette, legend items, and GeoJSON map charts.",
       "dependencies": ["d3-geo", "echarts"],
       "registryDependencies": [
-        "@therealtinhtute/loader",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/loader",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1413,9 +1413,9 @@
       "description": "Sankey flow diagram built on the shared chart ECharts wrapper.",
       "dependencies": ["echarts"],
       "registryDependencies": [
-        "@therealtinhtute/chart",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/chart",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1433,9 +1433,9 @@
       "description": "Time-series line or bar chart with markers, thresholds, and a cursor-following tooltip.",
       "dependencies": ["@base-ui/react", "echarts"],
       "registryDependencies": [
-        "@therealtinhtute/chart",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/chart",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1453,9 +1453,9 @@
       "description": "GeoJSON scatter/bubble map built on the shared chart ECharts wrapper.",
       "dependencies": ["d3-geo", "echarts"],
       "registryDependencies": [
-        "@therealtinhtute/chart",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/chart",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1473,9 +1473,9 @@
       "description": "GeoJSON choropleth map chart built on Apache ECharts.",
       "dependencies": ["d3-geo", "echarts"],
       "registryDependencies": [
-        "@therealtinhtute/chart",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/chart",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1492,9 +1492,9 @@
       "title": "Surface",
       "description": "Deprecated one-layer card container kept for Kumo compatibility; wraps LayerCard.",
       "registryDependencies": [
-        "@therealtinhtute/layer-card",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/layer-card",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1511,7 +1511,7 @@
       "title": "Slider",
       "description": "Single-value or range slider with value badges and min/max labels.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/slider.tsx",
@@ -1528,9 +1528,9 @@
       "description": "Borderless inline copy control for IDs and short values in dense layouts.",
       "dependencies": ["@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/text",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/text",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1546,7 +1546,7 @@
       "type": "registry:ui",
       "title": "Button Group",
       "description": "Joins tightly-coupled buttons into one control, e.g. a split button.",
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/button-group.tsx",
@@ -1563,11 +1563,11 @@
       "description": "Text input that turns entries into removable tags, with validation and limits.",
       "dependencies": ["@base-ui/react", "@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/button",
-        "@therealtinhtute/field",
-        "@therealtinhtute/input",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/button",
+        "@tinhtute/field",
+        "@tinhtute/input",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1585,13 +1585,13 @@
       "description": "Responsive dialog: centered layer card on desktop, swipeable bottom sheet on mobile.",
       "dependencies": ["@base-ui/react", "@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/button",
-        "@therealtinhtute/button-group",
-        "@therealtinhtute/dropdown-menu",
-        "@therealtinhtute/layer-card",
-        "@therealtinhtute/text",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/button",
+        "@tinhtute/button-group",
+        "@tinhtute/dropdown-menu",
+        "@tinhtute/layer-card",
+        "@tinhtute/text",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1609,9 +1609,9 @@
       "description": "Deprecated icon-button bar with arrow-key navigation and tooltip labels.",
       "dependencies": ["@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/tooltip",
-        "@therealtinhtute/utils"
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/tooltip",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1628,7 +1628,7 @@
       "title": "Date Range Picker",
       "description": "Deprecated dual-calendar date range selector with hover preview and timezone footer.",
       "dependencies": ["@hugeicons/react", "@hugeicons/core-free-icons"],
-      "registryDependencies": ["@therealtinhtute/third-party-licenses", "@therealtinhtute/utils"],
+      "registryDependencies": ["@tinhtute/third-party-licenses", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/ui/date-range-picker.tsx",
@@ -1645,9 +1645,9 @@
       "description": "SVG orthographic globe with hatched land and draggable rotation for geographic markers.",
       "dependencies": ["d3-geo"],
       "registryDependencies": [
-        "@therealtinhtute/chart",
-        "@therealtinhtute/third-party-licenses",
-        "@therealtinhtute/utils"
+        "@tinhtute/chart",
+        "@tinhtute/third-party-licenses",
+        "@tinhtute/utils"
       ],
       "files": [
         {
@@ -1675,11 +1675,11 @@
       "description": "Composable file upload dropzone and queue with per-file and overall native progress, validation errors, and retry/cancel actions.",
       "dependencies": ["@hugeicons/react", "@hugeicons/core-free-icons"],
       "registryDependencies": [
-        "@therealtinhtute/badge",
-        "@therealtinhtute/button",
-        "@therealtinhtute/empty",
-        "@therealtinhtute/field",
-        "@therealtinhtute/utils"
+        "@tinhtute/badge",
+        "@tinhtute/button",
+        "@tinhtute/empty",
+        "@tinhtute/field",
+        "@tinhtute/utils"
       ],
       "files": [
         {

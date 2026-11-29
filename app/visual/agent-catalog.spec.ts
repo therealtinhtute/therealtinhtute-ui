@@ -77,7 +77,7 @@ test('catalog matches registry items and links to executable pilot demos', async
       expect.objectContaining({ name: 'children', required: true }),
     ]),
   );
-  expect(resource.install).toContain('@therealtinhtute/filter-bar');
+  expect(resource.install).toContain('@tinhtute/filter-bar');
   const registryItem = await request.get(new URL(resource.links.registry).pathname);
   expect(registryItem.ok()).toBeTruthy();
   await page.goto('/' + new URL(resource.links.demo).hash);
@@ -132,7 +132,7 @@ test('finds a pilot by alias and copies the catalog example and documented props
   await panel.getByRole('button', { name: 'Copy for agent' }).click();
   await expect(panel.getByText('Copied agent context.')).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
-  expect(copied).toContain('pnpm dlx shadcn add @therealtinhtute/button');
+  expect(copied).toContain('pnpm dlx shadcn add @tinhtute/button');
   expect(copied).toContain('Default: secondary.');
   expect(copied).toContain('Default: ghost.');
   expect(copied).toContain("import { Button } from '@/components/ui/button';");

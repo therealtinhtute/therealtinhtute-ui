@@ -1,4 +1,4 @@
-# @therealtinhtute/design
+# @tinhtute/design
 
 A source-first [shadcn](https://ui.shadcn.com) registry porting the Cloudflare
 Kumo component catalog — built on Base UI primitives and Hugeicons icons, with a
@@ -15,8 +15,8 @@ Configure the registry once in `components.json`, then add components with the
 shadcn CLI:
 
 ```bash
-pnpm dlx shadcn add @therealtinhtute/button
-pnpm dlx shadcn add @therealtinhtute/theme-default
+pnpm dlx shadcn add @tinhtute/button
+pnpm dlx shadcn add @tinhtute/theme-default
 ```
 
 Each item's source is copied into your project (e.g. `components/ui/button.tsx`)
@@ -44,9 +44,9 @@ Gate commands for changes (full list and project conventions in
 [`docs/PROJECT.md`](docs/PROJECT.md)):
 
 ```bash
-pnpm --filter @therealtinhtute/registry validate        # schema-check registry.json
-pnpm --filter @therealtinhtute/registry validate:build  # validate built output
-pnpm --filter @therealtinhtute/registry e2e             # consumer-install smoke test
+pnpm --filter @tinhtute/registry validate        # schema-check registry.json
+pnpm --filter @tinhtute/registry validate:build  # validate built output
+pnpm --filter @tinhtute/registry e2e             # consumer-install smoke test
 pnpm --filter app a11y                                  # axe sweep: 50 demos × light/dark + ⌘K palette
 pnpm --filter app typecheck && pnpm lint && pnpm -r build
 ```

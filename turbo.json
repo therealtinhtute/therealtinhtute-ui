@@ -6,7 +6,7 @@
       "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "dist/**", "public/r/**"]
     },
     "app#build": {
-      "dependsOn": ["@therealtinhtute/registry#build"],
+      "dependsOn": ["@tinhtute/registry#build"],
       "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "public/r/**"]
     },
 

@@ -8,7 +8,7 @@ import { getPropsBySlug } from './props';
 import { GROUPS } from './showroom-groups';
 
 const origin = 'https://design.tinhtute.me';
-const namespace = '@therealtinhtute';
+const namespace = '@tinhtute';
 const registryItems = new Map(registry.items.map((item) => [item.name, item]));
 
 export function readDemoSources(): Record<string, string> {

@@ -20,7 +20,7 @@ below work in any app that installs `theme-default`.
 
 Durations are emitted as `--duration-*` and as `--transition-duration-*`; the
 second name is the namespace Tailwind v4 reads for `duration-*` utilities.
-`pnpm --filter @therealtinhtute/registry validate` fails on raw `duration-150`,
+`pnpm --filter @tinhtute/registry validate` fails on raw `duration-150`,
 `duration-[…]`, `ease-out` or `ease-[…]` classes in registry components.
 
 ## Rules

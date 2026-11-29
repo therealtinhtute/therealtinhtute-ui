@@ -310,7 +310,7 @@ export function Playground({
                         {entry ? (
                           <>
                             <ClipboardText
-                              text={`pnpm dlx shadcn add @therealtinhtute/${slug}${(entry.deps ?? []).map((d) => ` @therealtinhtute/${d}`).join('')}`}
+                              text={`pnpm dlx shadcn add @tinhtute/${slug}${(entry.deps ?? []).map((d) => ` @tinhtute/${d}`).join('')}`}
                             />
                             <Link
                               href="/docs#configuration"
@@ -344,7 +344,7 @@ export function Playground({
                   )}
                 </div>
                 <footer className="mx-auto mt-12 flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 border-t border-kumo-line pt-4 pb-2 font-mono text-xs text-kumo-subtle">
-                  <span>@therealtinhtute/design</span>
+                  <span>@tinhtute/design</span>
                   <div className="flex items-center gap-4">
                     <Link href="/docs" className="text-sm hover:text-kumo-default">
                       Docs

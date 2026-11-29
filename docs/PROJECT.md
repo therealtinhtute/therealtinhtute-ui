@@ -4,7 +4,7 @@
 
 ## What is this project?
 
-- `@therealtinhtute/design` is an open-source, source-first shadcn/ui registry and design system porting the full Kumo component catalog with custom `#124b68` brand tokens.
+- `@tinhtute/design` is an open-source, source-first shadcn/ui registry and design system porting the full Kumo component catalog with custom `#124b68` brand tokens.
 
 ## Who is it for?
 
@@ -19,7 +19,7 @@
 ## What are the gate commands?
 
 - run from: repository root, unless noted
-- tests: `pnpm --filter @therealtinhtute/registry validate && pnpm --filter @therealtinhtute/registry validate:build && pnpm --filter @therealtinhtute/registry e2e`
+- tests: `pnpm --filter @tinhtute/registry validate && pnpm --filter @tinhtute/registry validate:build && pnpm --filter @tinhtute/registry e2e`
 - a11y: `pnpm --filter app a11y` (axe sweep over every showroom demo, light + dark, plus the ⌘K palette; starts a dev server when `A11Y_BASE_URL` is unset, runs in CI against `next start`)
 - types: `pnpm --filter app typecheck`
 - lint: `pnpm lint`

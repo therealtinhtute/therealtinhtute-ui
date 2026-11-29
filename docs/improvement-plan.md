@@ -57,7 +57,7 @@ Tổng: **27–41 ngày công**. Cắt PR theo ranh giới kiểm chứng: P0.1 
 Xem [bằng chứng và giới hạn kiểm chứng P0](p0-verification.md).
 
 - Showroom: `pnpm --filter app build`, `pnpm --filter app a11y`, `pnpm --filter app visual` và `pnpm --filter app typecheck`; dùng Playwright cho regression theo luồng, review ảnh diff trước khi cập nhật baseline. Ghi các ca kiểm thủ công và chỗ chưa kiểm.
-- Registry/token: `pnpm --filter @therealtinhtute/registry validate`, build registry rồi `validate:build` / `e2e`; nếu chạm generator, sinh lại và so theme CSS/item bằng `pnpm --filter @therealtinhtute/tokens generate`. Dùng [Validation](../app/content/docs/validation.md) cho lệnh/CI hiện có và `pnpm lint`, `pnpm -r build` khi phạm vi thay đổi cần.
+- Registry/token: `pnpm --filter @tinhtute/registry validate`, build registry rồi `validate:build` / `e2e`; nếu chạm generator, sinh lại và so theme CSS/item bằng `pnpm --filter @tinhtute/tokens generate`. Dùng [Validation](../app/content/docs/validation.md) cho lệnh/CI hiện có và `pnpm lint`, `pnpm -r build` khi phạm vi thay đổi cần.
 - Hoàn thành mỗi đợt khi có bằng chứng chạy lệnh, diff hoặc thao tác thật phù hợp với hạng mục; cập nhật những dòng liên quan ở phụ lục, không đánh “có” chỉ vì có file hoặc vì axe không báo lỗi.
 
 ## Phụ lục — Design System Checklist

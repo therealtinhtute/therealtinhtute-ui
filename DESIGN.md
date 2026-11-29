@@ -4,7 +4,7 @@
 
 ## Brand Identity
 
-- Project: `mono` / `@therealtinhtute/design`
+- Project: `mono` / `@tinhtute/design`
 - Primary Brand: cyan-700 (`oklch(52% 0.105 223.128)`) light, mixed with 10% black in dark (`--primary` / `--kumo-brand`); hover and light links use cyan-800, dark links use cyan-400
 - Focus Ring: `oklch(15% 0 0)` light, `oklch(93.5% 0 0)` dark (`--kumo-focus`)
 - Border & Line: `oklch(14.5% 0 0 / 0.1)` light, `oklch(32% 0 0)` dark (`--border` / `--kumo-line`)

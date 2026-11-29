@@ -12,7 +12,7 @@ rest of your configuration and any other registries:
 ```json
 {
   "registries": {
-    "@therealtinhtute": "https://design.tinhtute.me/r/{name}.json"
+    "@tinhtute": "https://design.tinhtute.me/r/{name}.json"
   }
 }
 ```
@@ -23,13 +23,13 @@ Install the theme once to add the CSS variables for light and dark modes.
 Review the stylesheet changes if your app already defines a theme.
 
 ```bash
-pnpm dlx shadcn add @therealtinhtute/theme-default
+pnpm dlx shadcn add @tinhtute/theme-default
 ```
 
 ## Install your first component
 
 ```bash
-pnpm dlx shadcn add @therealtinhtute/button
+pnpm dlx shadcn add @tinhtute/button
 ```
 
 The CLI resolves the component, its dependencies and attribution. Import

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# e2e-smoke.sh — prove a fresh consumer can install the full @therealtinhtute/design
+# e2e-smoke.sh — prove a fresh consumer can install the full @tinhtute/design
 # catalog from the locally built registry and render it with the theme.
 #
 # Flow: build+validate the registry -> exact-set of 63 names -> serve public/
@@ -14,7 +14,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 REGISTRY_PUBLIC="$ROOT/packages/registry/public"
 SCRIPTS_DIR="$ROOT/packages/registry/scripts"
-SHADCN=(pnpm --filter @therealtinhtute/registry exec shadcn)
+SHADCN=(pnpm --filter @tinhtute/registry exec shadcn)
 PORT="${E2E_PORT:-8791}"
 BASE_URL="http://127.0.0.1:$PORT/r"
 WORK="$(mktemp -d /tmp/therealtinhtute-e2e.XXXXXX)"
@@ -293,9 +293,9 @@ EOF
 
 # --- 1. build + validate the registry artifact ------------------------------
 step "build + validate registry"
-pnpm --filter @therealtinhtute/registry validate
-pnpm --filter @therealtinhtute/registry build
-pnpm --filter @therealtinhtute/registry validate:build >/dev/null
+pnpm --filter @tinhtute/registry validate
+pnpm --filter @tinhtute/registry build
+pnpm --filter @tinhtute/registry validate:build >/dev/null
 ok "registry built + schema-validated"
 
 # --- 2. exact-set of 63 names ----------------------------------------------
@@ -350,7 +350,7 @@ ok "registry served"
 step "scaffold consumer base"
 scaffold_consumer "$BASE_CONSUMER"
 (cd "$BASE_CONSUMER" && pnpm install >/dev/null)
-"${SHADCN[@]}" registry add "@therealtinhtute=$BASE_URL/{name}.json" --cwd "$BASE_CONSUMER"
+"${SHADCN[@]}" registry add "@tinhtute=$BASE_URL/{name}.json" --cwd "$BASE_CONSUMER"
 ok "consumer base installed + registry registered"
 
 # --- 5. isolated add: button, badge, dialog, chart --------------------------
@@ -359,8 +359,8 @@ for item in button badge dialog chart; do
   dest="$WORK/isolated-$item"
   cp -a "$BASE_CONSUMER" "$dest"
   if ! "${SHADCN[@]}" add \
-    "@therealtinhtute/$item" \
-    "@therealtinhtute/theme-default" \
+    "@tinhtute/$item" \
+    "@tinhtute/theme-default" \
     --cwd "$dest" -y; then
     fail "isolated add failed: $item"
     continue
@@ -378,7 +378,7 @@ step "scaffold main consumer + add all 63 items"
 cp -a "$BASE_CONSUMER" "$CONSUMER"
 ADD_ARGS=()
 for name in "${EXPECTED_NAMES[@]}"; do
-  ADD_ARGS+=("@therealtinhtute/$name")
+  ADD_ARGS+=("@tinhtute/$name")
 done
 "${SHADCN[@]}" add "${ADD_ARGS[@]}" --cwd "$CONSUMER" -y
 ok "all 63 items added"
