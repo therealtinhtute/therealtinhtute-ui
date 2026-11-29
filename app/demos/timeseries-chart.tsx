@@ -24,7 +24,7 @@ export function Demo() {
         data={[
           {
             name: 'Requests',
-            color: ChartPalette.semantic('Neutral', dark),
+            color: dark ? ChartPalette.semantic('Neutral', true) : ChartPalette.categorical(0),
             data: [
               [0, 10],
               [60_000, 18],
