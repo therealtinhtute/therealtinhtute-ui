@@ -6,9 +6,9 @@ repository root.
 ## Gates
 
 ```bash
-pnpm --filter @therealtinhtute/registry validate        # schema-check registry.json
-pnpm --filter @therealtinhtute/registry validate:build  # validate built output
-pnpm --filter @therealtinhtute/registry e2e             # consumer-install smoke test
+pnpm --filter @tinhtute/registry validate        # schema-check registry.json
+pnpm --filter @tinhtute/registry validate:build  # validate built output
+pnpm --filter @tinhtute/registry e2e             # consumer-install smoke test
 pnpm --filter app typecheck                             # next typegen + tsc --noEmit
 pnpm --filter app a11y                                  # axe sweep: 50 demos × light/dark + ⌘K palette
 pnpm --filter app visual                                # screenshot snapshots against committed baselines

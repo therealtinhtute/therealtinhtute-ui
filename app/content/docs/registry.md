@@ -6,7 +6,7 @@ and you own the code. There is no runtime dependency on a vendor UI package.
 ## Install an item
 
 ```bash
-pnpm dlx shadcn add @therealtinhtute/button
+pnpm dlx shadcn add @tinhtute/button
 ```
 
 `components.json` points at the registry once; every later `add` resolves the
@@ -100,9 +100,9 @@ card list until a product flow needs behavior beyond those alternatives.
 ## Validation
 
 ```bash
-pnpm --filter @therealtinhtute/registry validate        # manifest + dependency closure
-pnpm --filter @therealtinhtute/registry validate:build  # built payload against the schema
-pnpm --filter @therealtinhtute/registry e2e             # fresh consumer install + SSR render
+pnpm --filter @tinhtute/registry validate        # manifest + dependency closure
+pnpm --filter @tinhtute/registry validate:build  # built payload against the schema
+pnpm --filter @tinhtute/registry e2e             # fresh consumer install + SSR render
 ```
 
 The e2e smoke test installs the whole catalog into a temporary consumer,

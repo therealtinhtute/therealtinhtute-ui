@@ -12,7 +12,7 @@ Frontend developers and product teams building modern web applications who need 
 
 ## Product Purpose
 
-Deliver an accessible, high-craft shadcn/ui registry and design system (`@therealtinhtute/design`) based on Kumo's component catalog with custom `#124b68` brand aesthetics and zero runtime vendor dependencies.
+Deliver an accessible, high-craft shadcn/ui registry and design system (`@tinhtute/design`) based on Kumo's component catalog with custom `#124b68` brand aesthetics and zero runtime vendor dependencies.
 
 ## Positioning
 
@@ -20,7 +20,7 @@ The only source-code-first shadcn registry porting Kumo's enterprise-grade Base 
 
 ## Operating Context
 
-Developers install components via `pnpm dlx shadcn add @therealtinhtute/{component}` directly into their source tree. The showroom app allows interactive preview and testing of all components, charts, and patterns.
+Developers install components via `pnpm dlx shadcn add @tinhtute/{component}` directly into their source tree. The showroom app allows interactive preview and testing of all components, charts, and patterns.
 
 ## Capabilities and Constraints
 
@@ -32,7 +32,7 @@ Developers install components via `pnpm dlx shadcn add @therealtinhtute/{compone
 
 ## Brand Commitments
 
-- Name: `@therealtinhtute/design` / `mono`
+- Name: `@tinhtute/design` / `mono`
 - Brand accent: `#124b68` deep ocean blue
 - Neutral foundation with accessible light/dark mode contrast
 

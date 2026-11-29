@@ -20,7 +20,7 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @therealtinhtute/registry build
+      - run: pnpm --filter @tinhtute/registry build
       - run: pnpm --filter app build
       - run: pnpm --filter app exec playwright install --with-deps chromium
 

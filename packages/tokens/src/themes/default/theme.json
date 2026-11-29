@@ -1,6 +1,6 @@
 {
   "name": "default",
-  "description": "Default @therealtinhtute/design theme — Kumo palette with cyan primary, Archivo + Google Sans Code + Xanh Mono, light + dark.",
+  "description": "Default @tinhtute/design theme — Kumo palette with cyan primary, Archivo + Google Sans Code + Xanh Mono, light + dark.",
   "radius": "0.625rem",
   "radiusScale": {
     "sm": 0.6,

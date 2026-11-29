@@ -4,7 +4,7 @@ Every token ships as a CSS variable, so a theme swap never touches component
 code. Install the theme item once:
 
 ```bash
-pnpm dlx shadcn add @therealtinhtute/theme-default
+pnpm dlx shadcn add @tinhtute/theme-default
 ```
 
 The item writes the token layers into your stylesheet: the `@theme inline`
@@ -57,7 +57,7 @@ and hairline colors. Status and badge blues are not primary colors and stay blue
 ## Where the tokens live
 
 `packages/tokens/src` is the source of truth. `pnpm --filter
-@therealtinhtute/tokens generate` writes `dist/themes/default.css` and
+@tinhtute/tokens generate` writes `dist/themes/default.css` and
 `dist/registry/theme-default.json`, which are then synced into `app/app/theme.css`
 and the `theme-default` item in `registry.json`. Editing generated output
 directly is drift — change the generator and regenerate.
