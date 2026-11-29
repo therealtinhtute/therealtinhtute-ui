@@ -21,6 +21,20 @@ test.describe('showroom demos', () => {
     });
   }
 
+  test('resizes the current chart after switching themes', async ({ page }) => {
+    await page.goto('/#timeseries-chart');
+    const chart = page.getByRole('img', { name: 'Requests over the last two minutes' });
+    const canvas = chart.locator('canvas').first();
+    await expect(canvas).toBeVisible();
+    const instance = await chart.getAttribute('_echarts_instance_');
+
+    await page.getByRole('button', { name: 'Dark theme' }).click();
+    await expect(chart).not.toHaveAttribute('_echarts_instance_', instance!);
+    await expect(canvas).toBeVisible();
+    await chart.evaluate((element) => (element.style.width = '600px'));
+    await expect.poll(() => canvas.evaluate((element) => element.clientWidth)).toBe(600);
+  });
+
   test('uses the Kumo preview canvas and borders with a cyan primary in both modes', async ({
     page,
   }) => {
