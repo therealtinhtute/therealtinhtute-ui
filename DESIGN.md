@@ -5,9 +5,10 @@
 ## Brand Identity
 
 - Project: `mono` / `@therealtinhtute/design`
-- Primary Brand: `#124b68` — `oklch(0.3917 0.0748 236.055)` light, `oklch(0.52 0.105 223.128)` dark (`--primary`)
+- Primary Brand: cyan-700 (`oklch(52% 0.105 223.128)`) light, mixed with 10% black in dark (`--primary` / `--kumo-brand`); hover and light links use cyan-800, dark links use cyan-400
 - Focus Ring: `oklch(15% 0 0)` light, `oklch(93.5% 0 0)` dark (`--kumo-focus`)
-- Border & Line: `oklch(0.9219 0 0)` light, `oklch(0.3618 0.0101 106.8928)` dark (`--border` / `--kumo-line`)
+- Border & Line: `oklch(14.5% 0 0 / 0.1)` light, `oklch(32% 0 0)` dark (`--border` / `--kumo-line`)
+- Hairline: `oklch(93.5% 0 0)` light, `oklch(26.9% 0 0)` dark (`--kumo-hairline`)
 
 ## Typography
 
@@ -19,10 +20,40 @@
 
 ## Color Tokens
 
-- Light Background: `oklch(0.9798 0.0045 78.2983)`
-- Dark Background: `oklch(0.2679 0.0036 106.6427)`
-- Placeholder text: `oklch(56% 0 0)` light, `oklch(65% 0 0)` dark — ≥ 4.5:1 on the control surface
+Resolved from the [Kumo UI 2.19.1 theme](https://github.com/cloudflare/kumo/blob/2217abe5963665947dcdb4836148bee6a7d6f4d8/packages/kumo/src/styles/theme-kumo.css)
+and its deployed Tailwind primitives. Only blue used for primary actions and links becomes cyan; the orange brand text, status, badge, and chart hues are separate roles.
+
+The old theme used the same value for line and hairline and paired muted,
+warm dark surfaces with dimmer body text. Kumo separates the borders and
+stacks neutral canvas, elevated, recessed, base, and control surfaces.
+Dark default text on base goes from 8.33:1 to 17.58:1, and white on the
+dark primary button goes from 2.45:1 to 6.61:1.
+
+| Role                       | Light               | Dark               |
+| -------------------------- | ------------------- | ------------------ |
+| Canvas (showroom and demo) | `oklch(98.75% 0 0)` | `oklch(10% 0 0)`   |
+| Elevated                   | `oklch(98% 0 0)`    | `oklch(12% 0 0)`   |
+| Recessed                   | `oklch(96.5% 0 0)`  | `oklch(15% 0 0)`   |
+| Base (`--background`)      | `#fff`              | `oklch(17% 0 0)`   |
+| Control                    | `#fff`              | `oklch(20.5% 0 0)` |
+| Default text               | `oklch(20.5% 0 0)`  | `oklch(97% 0 0)`   |
+| Subtle text                | `oklch(55.6% 0 0)`  | `oklch(70.8% 0 0)` |
+| Placeholder text           | `oklch(70.8% 0 0)`  | `oklch(55.6% 0 0)` |
+
 - Status Hues: Success (green), Warning (amber), Danger (crimson), Info (sky blue)
+
+### Contrast exceptions
+
+| Pair | Kumo value | Local value | Contrast on the actual background |
+| --- | --- | --- | --- |
+| Select placeholder, light (`--text-color-kumo-select-placeholder`) | `oklch(70.8% 0 0)` | `#767676` | 4.54:1 on `#fff` |
+| Select placeholder, dark (`--text-color-kumo-select-placeholder`) | `oklch(55.6% 0 0)` | `#808080` | 4.54:1 on `#171717` |
+| Vesper comment, dark | `#8b8b8b94` | `#8b8b8bdf` | 4.53:1 on `#101010` in docs; 4.56:1 on `#0f0f0f` in the Code demo |
+| Showroom search shortcut, light | Kumo subtle text (`oklch(55.6% 0 0)`) | `#666666` | 4.56:1 on `#e5e5e5` |
+
+The Select adjustment does not change the shared placeholder token. Docs code
+blocks use the upstream Shiki backgrounds (`#fff` and `#101010`), so the
+light syntax colors do not need an override.
 
 ## Layout & Rhythm
 

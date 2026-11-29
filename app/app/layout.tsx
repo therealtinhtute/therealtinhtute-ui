@@ -45,7 +45,7 @@ document.documentElement.classList.toggle('dark', dark);`,
         />
       </head>
       <body
-        className={`${fontSans.variable} ${fontMono.variable} ${fontSerif.variable} min-h-dvh bg-kumo-base text-kumo-default antialiased font-sans`}
+        className={`${fontSans.variable} ${fontMono.variable} ${fontSerif.variable} min-h-dvh bg-kumo-canvas text-kumo-default antialiased font-sans`}
       >
         {children}
       </body>

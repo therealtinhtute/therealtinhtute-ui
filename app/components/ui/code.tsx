@@ -10,7 +10,7 @@ import { Tick02Icon as CheckIcon, Copy01Icon as CopyIcon } from '@hugeicons/core
 import type { HighlighterCore, LanguageRegistration } from 'shiki/core';
 import { cn } from '@/lib/utils';
 import { resolveVariant } from '@/lib/resolve-variant';
-import { monoDarkTheme, monoLightTheme } from './code-themes';
+import { KUMO_SYNTAX_THEMES, loadKumoSyntaxThemes } from './code-themes';
 
 /** Code language variant definitions. */
 export const KUMO_CODE_VARIANTS = {
@@ -249,14 +249,11 @@ const LANG_LOADERS: Record<string, LangLoader> = {
   mdx: () => import('@shikijs/langs/mdx'),
 };
 
-/** Dual-theme rendering with CSS-variable colors only (no inline color). */
-const DUAL_THEMES = { light: monoLightTheme, dark: monoDarkTheme } as const;
-
 let highlighterPromise: Promise<HighlighterCore> | null = null;
 
 /**
  * Singleton highlighter for the client path — JavaScript RegExp engine
- * (no WASM), fine-grained bundle (core + curated langs + mono themes).
+ * (no WASM), with curated languages and Kumo's light and dark themes.
  * All modules are lazy-loaded on first use.
  */
 function getHighlighter(): Promise<HighlighterCore> {
@@ -269,7 +266,7 @@ function getHighlighter(): Promise<HighlighterCore> {
       await Promise.all(CLIENT_LANGS.map((id) => LANG_LOADERS[id]().then((m) => m.default)))
     ).flat();
     return createHighlighterCore({
-      themes: [monoLightTheme, monoDarkTheme],
+      themes: loadKumoSyntaxThemes(),
       langs,
       engine: createJavaScriptRegexEngine(),
     });
@@ -277,7 +274,7 @@ function getHighlighter(): Promise<HighlighterCore> {
   return highlighterPromise;
 }
 
-/** Highlight `code` with the mono dual themes; unknown langs → plain text. */
+/** Highlight `code` with the Kumo dual themes; unknown langs → plain text. */
 async function highlightCode(code: string, lang: string): Promise<string> {
   const highlighter = await getHighlighter();
   const canonical = LANG_ALIASES[lang] ?? lang;
@@ -287,7 +284,7 @@ async function highlightCode(code: string, lang: string): Promise<string> {
       // `text` is a built-in grammar of the core — no loader needed.
       return highlighter.codeToHtml(code, {
         lang: 'text',
-        themes: DUAL_THEMES,
+        themes: KUMO_SYNTAX_THEMES,
         defaultColor: false,
       });
     }
@@ -295,7 +292,7 @@ async function highlightCode(code: string, lang: string): Promise<string> {
   }
   return highlighter.codeToHtml(code, {
     lang: canonical,
-    themes: DUAL_THEMES,
+    themes: KUMO_SYNTAX_THEMES,
     defaultColor: false,
   });
 }
@@ -378,7 +375,7 @@ function CopyButton({ code }: { code: string }) {
  * @example
  * ```tsx
  * // Server-rendered (docs): pre-highlight with Shiki and pass `html`
- * <CodeBlock lang="tsx" html={await codeToHtml(source, { lang: "tsx", themes: { light: "mono-light", dark: "mono-dark" } })} />
+ * <CodeBlock lang="tsx" html={await codeToHtml(source, { lang: "tsx", themes: { light: "github-light", dark: "vesper" } })} />
  *
  * // Client-side (dynamic content): pass `code`, highlighted in the browser
  * <CodeBlock lang="tsx" code={`const greeting = "Hello!";`} />
@@ -396,7 +393,7 @@ export interface CodeBlockProps {
   /**
    * Pre-highlighted Shiki HTML (server-rendered docs path). When
    * provided, no client-side highlighting runs. Shiki output for the
-   * `mono-light` / `mono-dark` dual themes with `defaultColor: false`.
+   * `github-light` / `vesper` dual themes with `defaultColor: false`.
    */
   html?: string;
   /** Filename or label rendered in the header bar. */

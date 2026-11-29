@@ -36,15 +36,16 @@ root.classList.toggle('dark', next);
 
 ## Brand values
 
-- Primary: `#124b68` — `oklch(0.3917 0.0748 236.055)` light,
-  `oklch(0.52 0.105 223.128)` dark.
+- Primary: cyan-700 (`oklch(52% 0.105 223.128)`) in light mode, mixed with
+  10% black in dark mode. Primary links use cyan-800 in light and cyan-400
+  in dark.
 - Focus ring: `oklch(15% 0 0)` light, `oklch(93.5% 0 0)` dark.
 - Radius: `0.625rem`, scaled proportionally for `sm`/`md`/`lg`/`xl`.
 - Type: Archivo for sans, Google Sans Code for mono, Xanh Mono for the serif
   and heading slots.
 
-Text tokens carry a contrast floor: placeholder text and warning text are
-lightness-tuned per mode so both clear 4.5:1 on the surfaces they sit on.
+Surfaces, borders, and text follow Kumo 2.19.1, including its separate line
+and hairline colors. Status and badge blues are not primary colors and stay blue.
 
 ## Where the tokens live
 

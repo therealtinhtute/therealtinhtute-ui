@@ -10,7 +10,7 @@ import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
-import { monoDarkTheme, monoLightTheme } from '@/components/ui/code-themes';
+import { KUMO_SYNTAX_THEMES } from '@/components/ui/code-themes';
 import { headingId } from './docs';
 import { getHighlighter } from './highlight';
 
@@ -91,7 +91,7 @@ export async function renderMarkdown(markdown: string): Promise<string> {
     .use(rehypeHeadingIds)
     .use(rehypeScrollableTables)
     .use(rehypeShikiFromHighlighter, highlighter, {
-      themes: { light: monoLightTheme, dark: monoDarkTheme },
+      themes: KUMO_SYNTAX_THEMES,
       defaultColor: false,
       inline: 'tailing-curly-colon',
       transformers: [

@@ -93,6 +93,14 @@
   overflow-x: auto;
 }
 
+.mono-prose pre.shiki {
+  background-color: var(--shiki-light-bg);
+}
+
+html[data-mode='dark'] .mono-prose pre.shiki {
+  background-color: var(--shiki-dark-bg);
+}
+
 .mono-prose blockquote {
   margin: 1rem 0;
   padding: 0.125rem 0 0.125rem 1rem;

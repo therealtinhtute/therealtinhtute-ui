@@ -21,6 +21,49 @@ test.describe('showroom demos', () => {
     });
   }
 
+  test('uses the Kumo preview canvas and borders with a cyan primary in both modes', async ({
+    page,
+  }) => {
+    await page.goto('/#button');
+    const preview = page.getByRole('tabpanel').locator('.border-dashed').first();
+    const theme = page.getByRole('button', { name: 'Dark theme' });
+
+    const matchPalette = (expected: string[]) =>
+      preview.evaluate((element, colors) => {
+        const css = getComputedStyle(element);
+        const canvas = document.createElement('canvas').getContext('2d')!;
+        const toPixel = (value: string) => {
+          canvas.clearRect(0, 0, 1, 1);
+          canvas.fillStyle = 'transparent';
+          canvas.fillStyle = value;
+          canvas.fillRect(0, 0, 1, 1);
+          return Array.from(canvas.getImageData(0, 0, 1, 1).data);
+        };
+        return [
+          css.backgroundColor,
+          css.borderTopColor,
+          css.getPropertyValue('--primary').trim(),
+        ].map((actual, i) => [toPixel(actual), toPixel(colors[i])]);
+      }, expected);
+    const assertPalette = (expected: string[]) =>
+      expect
+        .poll(async () =>
+          (await matchPalette(expected)).map(([actual, target]) =>
+            actual.every((channel, i) => Math.abs(channel - target[i]) <= 4),
+          ),
+        )
+        .toEqual([true, true, true]);
+    await assertPalette(['oklch(98.75% 0 0)', 'oklch(93.5% 0 0)', 'oklch(52% 0.105 223.128)']);
+
+    await theme.click();
+    await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+    await assertPalette([
+      'oklch(10% 0 0)',
+      'oklch(26.9% 0 0)',
+      'color-mix(in oklch, oklch(52% 0.105 223.128), black 10%)',
+    ]);
+  });
+
   test('keeps narrow showroom controls and wide demos reachable', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('/#date-range-picker');

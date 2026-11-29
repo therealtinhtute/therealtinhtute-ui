@@ -3,7 +3,7 @@ import { SiteBar } from '@/components/site-frame';
 
 export default function NotFound() {
   return (
-    <div className="mono-index min-h-dvh bg-kumo-base text-kumo-default">
+    <div className="min-h-dvh bg-kumo-canvas text-kumo-default">
       <SiteBar />
       <main className="mx-auto grid max-w-3xl gap-4 px-4 py-8 sm:px-8">
         <h1 className="font-heading text-2xl">Page not found</h1>

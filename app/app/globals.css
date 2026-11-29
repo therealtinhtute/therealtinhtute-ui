@@ -12,9 +12,12 @@ html[data-mode='dark'] {
   color-scheme: dark;
 }
 
-/* Light mode only — dark keeps the kumo base surface. */
-html:not([data-mode='dark']) .mono-index {
-  --background: oklch(1 0 0);
+#showroom-sidebar {
+  --sidebar-bg: var(--kumo-canvas);
+}
+
+html:not([data-mode='dark']) #showroom-search-shortcut {
+  color: #666;
 }
 
 @media (max-width: 767px) {

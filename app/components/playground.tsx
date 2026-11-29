@@ -181,7 +181,7 @@ export function Playground({
   return (
     <TooltipProvider>
       <ToastProvider>
-        <div className="mono-index">
+        <div>
           <SkipLink targetId={DEMO_CONTENT_ID}>Skip to demo</SkipLink>
           <Sidebar.Provider defaultOpen collapsible="offcanvas" className="h-dvh">
             <Sidebar id="showroom-sidebar">
@@ -199,7 +199,7 @@ export function Playground({
                 onMobileSelect={() => requestAnimationFrame(() => titleRef.current?.focus())}
               />
             </Sidebar>
-            <div className="flex min-h-dvh min-w-0 flex-1 flex-col bg-kumo-base text-kumo-default">
+            <div className="flex min-h-dvh min-w-0 flex-1 flex-col bg-kumo-canvas text-kumo-default">
               <SiteBar
                 section="showroom"
                 onShowroomNavigate={() => {
@@ -223,6 +223,7 @@ export function Playground({
                     <HugeiconsIcon icon={MagnifyingGlassIcon} className="size-4" />
                     <span className="hidden sm:inline">Search</span>
                     <kbd
+                      id="showroom-search-shortcut"
                       aria-hidden="true"
                       className="hidden rounded-sm bg-kumo-fill px-1 py-0.5 font-mono text-2xs leading-none text-kumo-subtle sm:inline-flex"
                     >
@@ -292,7 +293,7 @@ export function Playground({
                       >
                         <div
                           ref={previewRef}
-                          className="rounded-lg border border-dashed border-kumo-line p-4 max-sm:overflow-x-auto sm:p-6"
+                          className="rounded-lg border border-dashed border-kumo-hairline bg-kumo-canvas p-4 max-sm:overflow-x-auto sm:p-6"
                         >
                           {entry ? <entry.Demo /> : <Text>Unknown component.</Text>}
                         </div>

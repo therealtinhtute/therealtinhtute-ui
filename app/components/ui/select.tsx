@@ -430,7 +430,7 @@ export function Select<T, Multiple extends boolean | undefined = false>({
   const valueChildrenFn = renderValue
     ? (value: unknown) => {
         const placeholderNode =
-          placeholder != null ? <span className="text-kumo-placeholder">{placeholder}</span> : null;
+          placeholder != null ? <span className="text-kumo-select-placeholder">{placeholder}</span> : null;
 
         if (value == null || value === '') {
           return placeholderNode;
@@ -481,7 +481,7 @@ export function Select<T, Multiple extends boolean | undefined = false>({
       ) : (
         <SelectBase.Value
           placeholder={placeholder}
-          className="min-w-0 truncate data-[placeholder]:text-kumo-placeholder"
+          className="min-w-0 truncate data-[placeholder]:text-kumo-select-placeholder"
         >
           {valueChildrenFn}
         </SelectBase.Value>
