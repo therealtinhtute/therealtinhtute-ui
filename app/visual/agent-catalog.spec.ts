@@ -85,6 +85,47 @@ test('catalog matches registry items and links to executable pilot demos', async
   await expect(page.getByRole('listitem').filter({ hasText: 'api-gateway' })).toBeVisible();
 });
 
+test('serves a plain-text agent index and full component reference', async ({ request }) => {
+  const [index, full, catalog, indexAlias, fullAlias] = await Promise.all([
+    request.get('/llms.txt'),
+    request.get('/llms-full.txt'),
+    request.get('/agent-catalog.json'),
+    request.get('/llm.txt'),
+    request.get('/llm-full.txt'),
+  ]);
+  for (const response of [index, full, catalog, indexAlias, fullAlias]) {
+    expect(response.ok()).toBeTruthy();
+  }
+  for (const response of [index, full, indexAlias, fullAlias]) {
+    expect(response.headers()['content-type']).toBe('text/plain; charset=utf-8');
+  }
+
+  const { items }: { items: CatalogItem[] } = await catalog.json();
+  const indexText = await index.text();
+  const fullText = await full.text();
+  expect(await indexAlias.text()).toBe(indexText);
+  expect(await fullAlias.text()).toBe(fullText);
+  expect(indexText).toMatch(/^# mono UI\n\n> .+/);
+  expect(indexText).toContain('[Getting started](https://design.tinhtute.me/docs)');
+  expect(indexText).toContain('(https://design.tinhtute.me/llms-full.txt)');
+  expect(indexText).toContain('(https://design.tinhtute.me/agent-catalog.json)');
+  for (const item of items) {
+    expect(indexText).toContain(`- [${item.title}](${item.links.demo})`);
+  }
+
+  const sections = fullText.trimEnd().split('\n\n---\n\n');
+  expect(sections).toHaveLength(items.length);
+  for (const [i, item] of items.entries()) {
+    const section = sections[i];
+    expect(section.startsWith(`# ${item.title}\n\n`)).toBe(true);
+    expect(section).toContain(`Install: ${item.install}`);
+    if (item.description) expect(section).toContain(item.description);
+    if (item.props.length) expect(section).toContain('## Props');
+    if (item.example) expect(section).toContain(`\`\`\`tsx\n${item.example}\n\`\`\``);
+  }
+  expect(fullText).toContain('Default: secondary.');
+});
+
 test('preserves constant, array and object defaults in the catalog and Props tab', async ({
   page,
   request,
