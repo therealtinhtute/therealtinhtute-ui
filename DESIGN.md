@@ -38,7 +38,7 @@ dark primary button goes from 2.45:1 to 6.61:1.
 | Control                    | `#fff`              | `oklch(20.5% 0 0)` |
 | Default text               | `oklch(20.5% 0 0)`  | `oklch(97% 0 0)`   |
 | Subtle text                | `oklch(55.6% 0 0)`  | `oklch(70.8% 0 0)` |
-| Placeholder text           | `oklch(70.8% 0 0)`  | `oklch(55.6% 0 0)` |
+| Placeholder text           | `#767676`            | `#808080`           |
 
 - Status Hues: Success (green), Warning (amber), Danger (crimson), Info (sky blue)
 
@@ -46,14 +46,13 @@ dark primary button goes from 2.45:1 to 6.61:1.
 
 | Pair | Kumo value | Local value | Contrast on the actual background |
 | --- | --- | --- | --- |
-| Select placeholder, light (`--text-color-kumo-select-placeholder`) | `oklch(70.8% 0 0)` | `#767676` | 4.54:1 on `#fff` |
-| Select placeholder, dark (`--text-color-kumo-select-placeholder`) | `oklch(55.6% 0 0)` | `#808080` | 4.54:1 on `#171717` |
+| Shared control placeholder, light (`--text-color-kumo-placeholder`) | `oklch(70.8% 0 0)` | `#767676` | 4.54:1 on `#fff` |
+| Shared control placeholder, dark (`--text-color-kumo-placeholder`) | `oklch(55.6% 0 0)` | `#808080` | 4.54:1 on `#171717` |
 | Vesper comment, dark | `#8b8b8b94` | `#8b8b8bdf` | 4.53:1 on `#101010` in docs; 4.56:1 on `#0f0f0f` in the Code demo |
 | Showroom search shortcut, light | Kumo subtle text (`oklch(55.6% 0 0)`) | `#666666` | 4.56:1 on `#e5e5e5` |
 
-The Select adjustment does not change the shared placeholder token. Docs code
-blocks use the upstream Shiki backgrounds (`#fff` and `#101010`), so the
-light syntax colors do not need an override.
+Docs code blocks use the upstream Shiki backgrounds (`#fff` and `#101010`), so
+the light syntax colors do not need an override.
 
 ## Layout & Rhythm
 

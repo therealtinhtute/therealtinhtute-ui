@@ -35,6 +35,18 @@ test.describe('showroom demos', () => {
     await expect.poll(() => canvas.evaluate((element) => element.clientWidth)).toBe(600);
   });
 
+  test('uses the shared placeholder color on inputs in both modes', async ({ page }) => {
+    await page.goto('/#input');
+    const input = page.getByPlaceholder('Ada Lovelace');
+    await expect(input).toBeVisible();
+    const placeholderColor = () =>
+      input.evaluate((element) => getComputedStyle(element, '::placeholder').color);
+
+    await expect.poll(placeholderColor).toBe('rgb(118, 118, 118)');
+    await page.getByRole('button', { name: 'Dark theme' }).click();
+    await expect.poll(placeholderColor).toBe('rgb(128, 128, 128)');
+  });
+
   test('uses the Kumo preview canvas and borders with a cyan primary in both modes', async ({
     page,
   }) => {
