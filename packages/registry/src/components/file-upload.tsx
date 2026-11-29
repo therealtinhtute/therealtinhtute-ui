@@ -182,7 +182,7 @@ function progressBarClasses(size: FileUploadProgressSize, tone: 'brand' | 'succe
   return cn(
     'w-full appearance-none overflow-hidden rounded-full bg-kumo-fill',
     '[&::-webkit-progress-bar]:rounded-full [&::-webkit-progress-bar]:bg-kumo-fill',
-    '[&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:transition-all [&::-webkit-progress-value]:duration-200 [&::-webkit-progress-value]:ease-out',
+    '[&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:transition-all [&::-webkit-progress-value]:duration-base [&::-webkit-progress-value]:ease-standard',
     'motion-reduce:[&::-webkit-progress-value]:transition-none',
     '[&::-moz-progress-bar]:rounded-full',
     PROGRESS_SIZE_CLASSES[size],
@@ -385,7 +385,7 @@ export function FileUpload({
           onDrop={handleDrop}
           data-dragging={isDragging ? 'true' : undefined}
           className={cn(
-            'relative w-full min-w-0 rounded-xl transition-colors duration-200 ease-out motion-reduce:transition-none',
+            'relative w-full min-w-0 rounded-xl transition-colors duration-base ease-standard motion-reduce:transition-none',
             isDragging && 'ring-2 ring-kumo-brand ring-offset-2 ring-offset-kumo-base',
             disabled && 'opacity-60',
           )}
@@ -435,7 +435,7 @@ export function FileUpload({
           ) : (
             <div
               className={cn(
-                'flex flex-col items-start gap-3 rounded-xl border border-dashed px-4 py-3 transition-colors duration-200 ease-out motion-reduce:transition-none sm:flex-row sm:items-center sm:justify-between',
+                'flex flex-col items-start gap-3 rounded-xl border border-dashed px-4 py-3 transition-colors duration-base ease-standard motion-reduce:transition-none sm:flex-row sm:items-center sm:justify-between',
                 isDragging ? 'border-kumo-brand bg-kumo-tint' : 'border-kumo-line bg-kumo-control',
               )}
             >
