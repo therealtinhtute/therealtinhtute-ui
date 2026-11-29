@@ -15,8 +15,12 @@ function isDarkTheme() {
   return document.documentElement.dataset.mode === 'dark';
 }
 
+export function useDarkTheme() {
+  return useSyncExternalStore(subscribeToTheme, isDarkTheme, () => false);
+}
+
 export function ThemeToggle() {
-  const dark = useSyncExternalStore(subscribeToTheme, isDarkTheme, () => false);
+  const dark = useDarkTheme();
 
   useEffect(() => {
     const root = document.documentElement;

@@ -122,16 +122,15 @@ export function Empty({
           className={cn(
             'group/cmd relative inline-flex h-10 max-w-8/10 transform-gpu items-center gap-2 rounded-lg font-mono shadow-sm',
             'bg-kumo-overlay pr-2 pl-3',
-            'hover:shadow-md hover:ring-kumo-interact/80',
-            'ring ring-kumo-fill/60',
+            'border border-white ring ring-kumo-line',
           )}
         >
-          <span className="text-xs text-kumo-inactive select-none">$</span>
-          <span className="no-scrollbar overflow-scroll text-sm whitespace-nowrap text-kumo-brand">
+          <span className="text-xs text-kumo-subtle select-none">$</span>
+          <span className="no-scrollbar overflow-scroll text-sm whitespace-nowrap text-kumo-default">
             {commandLine}
           </span>
           <Button
-            className="group"
+            className="text-kumo-subtle"
             size="sm"
             variant="ghost"
             shape="square"
@@ -151,11 +150,7 @@ export function Empty({
                 className="text-kumo-success transition-transform duration-fast ease-standard motion-reduce:transition-none"
               />
             ) : (
-              <HugeiconsIcon
-                icon={CopyIcon}
-                size={16}
-                className="text-kumo-inactive group-hover:text-kumo-brand"
-              />
+              <HugeiconsIcon icon={CopyIcon} size={16} />
             )}
           </Button>
         </div>

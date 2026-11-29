@@ -21,6 +21,127 @@ test.describe('showroom demos', () => {
     });
   }
 
+  test('resizes the current chart after switching themes', async ({ page }) => {
+    await page.goto('/#timeseries-chart');
+    const chart = page.getByRole('img', { name: 'Requests over the last two minutes' });
+    const canvas = chart.locator('canvas').first();
+    await expect(canvas).toBeVisible();
+    const instance = await chart.getAttribute('_echarts_instance_');
+
+    await page.getByRole('button', { name: 'Dark theme' }).click();
+    await expect(chart).not.toHaveAttribute('_echarts_instance_', instance!);
+    await expect(canvas).toBeVisible();
+    await chart.evaluate((element) => (element.style.width = '600px'));
+    await expect.poll(() => canvas.evaluate((element) => element.clientWidth)).toBe(600);
+  });
+
+  test('uses the shared placeholder color on inputs in both modes', async ({ page }) => {
+    await page.goto('/#input');
+    const input = page.getByPlaceholder('Ada Lovelace');
+    await expect(input).toBeVisible();
+    const placeholderColor = () =>
+      input.evaluate((element) => getComputedStyle(element, '::placeholder').color);
+
+    await expect.poll(placeholderColor).toBe('rgb(118, 118, 118)');
+    await page.getByRole('button', { name: 'Dark theme' }).click();
+    await expect.poll(placeholderColor).toBe('rgb(128, 128, 128)');
+  });
+
+  test('fits the chart after expanding the sidebar with or without a theme change', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/#timeseries-chart');
+    const main = page.getByRole('main');
+    const chart = page.getByRole('img', { name: 'Requests over the last two minutes' });
+    const canvas = chart.locator('canvas').first();
+    await expect(canvas).toBeVisible();
+    const openWidth = await chart.evaluate((element) => element.clientWidth);
+    const canvasWidth = () => canvas.evaluate((element) => element.clientWidth);
+
+    for (const changeTheme of [false, true]) {
+      await page.getByRole('button', { name: 'Collapse sidebar' }).click();
+      await expect.poll(canvasWidth).toBeGreaterThan(openWidth);
+      if (changeTheme) {
+        await page.getByRole('button', { name: 'Dark theme' }).click();
+        await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark');
+      }
+      await page.getByRole('button', { name: 'Expand sidebar' }).click();
+
+      await expect.poll(() => chart.evaluate((element) => element.clientWidth)).toBe(openWidth);
+      await expect.poll(canvasWidth).toBe(openWidth);
+      await expect
+        .poll(() => main.evaluate((element) => element.scrollWidth - element.clientWidth))
+        .toBe(0);
+    }
+  });
+
+  test('uses dark Switch colors when the theme overrides a light system preference', async ({
+    page,
+  }) => {
+    await page.goto('/#switch');
+    const control = page.getByRole('switch', { name: 'Enabled' });
+    const usesBackground = (token: string) =>
+      control.evaluate((element, token) => {
+        const sample = document.createElement('div');
+        sample.style.backgroundColor = `var(${token})`;
+        element.append(sample);
+        const matches = getComputedStyle(element).backgroundColor ===
+          getComputedStyle(sample).backgroundColor;
+        sample.remove();
+        return matches;
+      }, token);
+
+    await expect.poll(() => usesBackground('--color-cyan-500')).toBe(true);
+    await page.getByRole('button', { name: 'Dark theme' }).click();
+    await expect.poll(() => usesBackground('--color-cyan-600')).toBe(true);
+    await control.click();
+    await expect.poll(() => usesBackground('--color-neutral-700')).toBe(true);
+  });
+
+  test('uses the Kumo preview canvas and borders with a cyan primary in both modes', async ({
+    page,
+  }) => {
+    await page.goto('/#button');
+    const preview = page.getByRole('tabpanel').locator('.border-dashed').first();
+    const theme = page.getByRole('button', { name: 'Dark theme' });
+
+    const matchPalette = (expected: string[]) =>
+      preview.evaluate((element, colors) => {
+        const css = getComputedStyle(element);
+        const canvas = document.createElement('canvas').getContext('2d')!;
+        const toPixel = (value: string) => {
+          canvas.clearRect(0, 0, 1, 1);
+          canvas.fillStyle = 'transparent';
+          canvas.fillStyle = value;
+          canvas.fillRect(0, 0, 1, 1);
+          return Array.from(canvas.getImageData(0, 0, 1, 1).data);
+        };
+        return [
+          css.backgroundColor,
+          css.borderTopColor,
+          css.getPropertyValue('--primary').trim(),
+        ].map((actual, i) => [toPixel(actual), toPixel(colors[i])]);
+      }, expected);
+    const assertPalette = (expected: string[]) =>
+      expect
+        .poll(async () =>
+          (await matchPalette(expected)).map(([actual, target]) =>
+            actual.every((channel, i) => Math.abs(channel - target[i]) <= 4),
+          ),
+        )
+        .toEqual([true, true, true]);
+    await assertPalette(['oklch(98.75% 0 0)', 'oklch(93.5% 0 0)', 'oklch(52% 0.105 223.128)']);
+
+    await theme.click();
+    await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+    await assertPalette([
+      'oklch(10% 0 0)',
+      'oklch(26.9% 0 0)',
+      'color-mix(in oklch, oklch(52% 0.105 223.128), black 10%)',
+    ]);
+  });
+
   test('keeps narrow showroom controls and wide demos reachable', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('/#date-range-picker');

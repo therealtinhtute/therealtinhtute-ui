@@ -19,7 +19,7 @@ export const KUMO_BADGE_VARIANTS = {
       description: 'Primary badge',
     },
     secondary: {
-      classes: 'bg-kumo-fill text-kumo-badge-neutral-subtle',
+      classes: 'bg-kumo-badge-secondary text-kumo-badge-neutral-subtle',
       description: 'Secondary badge',
     },
     error: {
@@ -78,7 +78,7 @@ export const KUMO_BADGE_VARIANTS = {
       description: 'Teal badge',
     },
     'teal-subtle': {
-      classes: 'bg-kumo-badge-teal-subtle text-kumo-badge-teal-subtle',
+      classes: 'text-kumo-badge-teal-subtle',
       description: 'Subtle teal badge',
     },
     blue: {

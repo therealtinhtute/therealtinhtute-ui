@@ -34,7 +34,7 @@ export function SiteBar({
   return (
     <header
       data-site-bar=""
-      className="sticky top-0 z-10 flex min-h-14 items-center justify-between gap-2 border-b border-kumo-line bg-kumo-base px-3 py-2 sm:gap-3 sm:px-6"
+      className="sticky top-0 z-10 flex min-h-14 items-center justify-between gap-2 border-b border-kumo-hairline bg-kumo-canvas px-3 py-2 sm:gap-3 sm:px-6"
     >
       <div className="flex min-w-0 items-center gap-3">{start}</div>
       <div className="flex items-center gap-2">
@@ -58,6 +58,16 @@ export function SiteBar({
   );
 }
 
-export function SiteIndexLabel({ children }: { children: ReactNode }) {
-  return <span className="font-mono text-xs text-kumo-subtle tabular-nums">{children}</span>;
+export function SiteIndexLabel({
+  children,
+  current = false,
+}: {
+  children: ReactNode;
+  current?: boolean;
+}) {
+  return (
+    <span className={current ? 'font-mono text-xs tabular-nums' : 'font-mono text-xs text-kumo-subtle tabular-nums'}>
+      {children}
+    </span>
+  );
 }

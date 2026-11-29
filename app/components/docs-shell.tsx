@@ -25,11 +25,11 @@ export function DocsShell({
   html: string;
 }) {
   return (
-    <div className="mono-index flex min-h-dvh flex-col bg-kumo-base text-kumo-default lg:flex-row">
+    <div className="flex min-h-dvh flex-col bg-kumo-canvas text-kumo-default lg:flex-row">
       <SkipLink targetId={DOCS_CONTENT_ID}>Skip to documentation</SkipLink>
       <aside
         data-site-rail=""
-        className="flex flex-col gap-5 border-b border-kumo-line px-3 py-4 lg:sticky lg:top-0 lg:h-dvh lg:w-65 lg:shrink-0 lg:overflow-y-auto lg:border-r lg:border-b-0"
+        className="flex flex-col gap-5 border-b border-kumo-hairline px-3 py-4 lg:sticky lg:top-0 lg:h-dvh lg:w-65 lg:shrink-0 lg:overflow-y-auto lg:border-r lg:border-b-0"
       >
         <SiteBrand />
         <nav aria-label="Docs">
@@ -46,7 +46,9 @@ export function DocsShell({
                   }
                 >
                   <span aria-hidden="true" className="w-5 shrink-0">
-                    <SiteIndexLabel>{String(i + 1).padStart(2, '0')}</SiteIndexLabel>
+                    <SiteIndexLabel current={entry.slug === doc.slug}>
+                      {String(i + 1).padStart(2, '0')}
+                    </SiteIndexLabel>
                   </span>
                   {entry.title}
                 </Link>

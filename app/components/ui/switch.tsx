@@ -274,9 +274,9 @@ const SwitchBase = forwardRef<HTMLButtonElement, SwitchProps>(
           const trackColors = isNeutral
             ? state.checked
               ? 'bg-neutral-500 dark:bg-kumo-base ring-neutral-600 dark:ring-neutral-700'
-              : 'bg-neutral-150 dark:bg-kumo-base ring-kumo-hairline'
+              : 'bg-kumo-hairline dark:bg-kumo-base ring-kumo-hairline'
             : state.checked
-              ? 'bg-blue-500 dark:bg-blue-600 ring-blue-600 dark:ring-blue-500'
+              ? 'bg-cyan-500 dark:bg-cyan-600 ring-cyan-600 dark:ring-cyan-500'
               : 'bg-neutral-200 dark:bg-neutral-700 ring-neutral-300 dark:ring-neutral-600';
 
           // Thumb colors based on variant
@@ -285,7 +285,7 @@ const SwitchBase = forwardRef<HTMLButtonElement, SwitchProps>(
               ? 'bg-kumo-base dark:bg-neutral-400'
               : 'bg-kumo-base dark:bg-neutral-850'
             : state.checked
-              ? 'bg-kumo-base dark:bg-blue-300'
+              ? 'bg-kumo-base dark:bg-cyan-300'
               : 'bg-kumo-base dark:bg-neutral-850';
 
           const trackClassName = cn(
@@ -426,9 +426,9 @@ const SwitchItem = forwardRef<HTMLButtonElement, SwitchItemProps>(
             const trackColors = isNeutral
               ? state.checked
                 ? 'bg-neutral-500 dark:bg-kumo-base ring-neutral-600 dark:ring-neutral-700'
-                : 'bg-neutral-150 dark:bg-kumo-base ring-kumo-hairline'
+                : 'bg-kumo-hairline dark:bg-kumo-base ring-kumo-hairline'
               : state.checked
-                ? 'bg-blue-500 dark:bg-blue-600 ring-blue-600 dark:ring-blue-500'
+                ? 'bg-cyan-500 dark:bg-cyan-600 ring-cyan-600 dark:ring-cyan-500'
                 : 'bg-neutral-200 dark:bg-neutral-700 ring-neutral-300 dark:ring-neutral-600';
 
             // Thumb colors based on variant
@@ -437,7 +437,7 @@ const SwitchItem = forwardRef<HTMLButtonElement, SwitchItemProps>(
                 ? 'bg-kumo-base dark:bg-neutral-400'
                 : 'bg-kumo-base dark:bg-neutral-850'
               : state.checked
-                ? 'bg-kumo-base dark:bg-blue-300'
+                ? 'bg-kumo-base dark:bg-cyan-300'
                 : 'bg-kumo-base dark:bg-neutral-850';
 
             const trackClassName = cn(
