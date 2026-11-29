@@ -86,24 +86,28 @@ test('catalog matches registry items and links to executable pilot demos', async
 });
 
 test('serves a plain-text agent index and full component reference', async ({ request }) => {
-  const [index, full, catalog] = await Promise.all([
+  const [index, full, catalog, indexAlias, fullAlias] = await Promise.all([
+    request.get('/llms.txt'),
+    request.get('/llms-full.txt'),
+    request.get('/agent-catalog.json'),
     request.get('/llm.txt'),
     request.get('/llm-full.txt'),
-    request.get('/agent-catalog.json'),
   ]);
-  for (const response of [index, full, catalog]) {
+  for (const response of [index, full, catalog, indexAlias, fullAlias]) {
     expect(response.ok()).toBeTruthy();
   }
-  for (const response of [index, full]) {
+  for (const response of [index, full, indexAlias, fullAlias]) {
     expect(response.headers()['content-type']).toBe('text/plain; charset=utf-8');
   }
 
   const { items }: { items: CatalogItem[] } = await catalog.json();
   const indexText = await index.text();
   const fullText = await full.text();
+  expect(await indexAlias.text()).toBe(indexText);
+  expect(await fullAlias.text()).toBe(fullText);
   expect(indexText).toMatch(/^# mono UI\n\n> .+/);
   expect(indexText).toContain('[Getting started](https://design.tinhtute.me/docs)');
-  expect(indexText).toContain('(https://design.tinhtute.me/llm-full.txt)');
+  expect(indexText).toContain('(https://design.tinhtute.me/llms-full.txt)');
   expect(indexText).toContain('(https://design.tinhtute.me/agent-catalog.json)');
   for (const item of items) {
     expect(indexText).toContain(`- [${item.title}](${item.links.demo})`);
