@@ -47,6 +47,29 @@ test.describe('showroom demos', () => {
     await expect.poll(placeholderColor).toBe('rgb(128, 128, 128)');
   });
 
+  test('uses dark Switch colors when the theme overrides a light system preference', async ({
+    page,
+  }) => {
+    await page.goto('/#switch');
+    const control = page.getByRole('switch', { name: 'Enabled' });
+    const usesBackground = (token: string) =>
+      control.evaluate((element, token) => {
+        const sample = document.createElement('div');
+        sample.style.backgroundColor = `var(${token})`;
+        element.append(sample);
+        const matches = getComputedStyle(element).backgroundColor ===
+          getComputedStyle(sample).backgroundColor;
+        sample.remove();
+        return matches;
+      }, token);
+
+    await expect.poll(() => usesBackground('--color-cyan-500')).toBe(true);
+    await page.getByRole('button', { name: 'Dark theme' }).click();
+    await expect.poll(() => usesBackground('--color-cyan-600')).toBe(true);
+    await control.click();
+    await expect.poll(() => usesBackground('--color-neutral-700')).toBe(true);
+  });
+
   test('uses the Kumo preview canvas and borders with a cyan primary in both modes', async ({
     page,
   }) => {

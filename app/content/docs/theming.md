@@ -34,6 +34,13 @@ root.setAttribute('data-mode', next ? 'dark' : 'light');
 root.classList.toggle('dark', next);
 ```
 
+Keep your Tailwind `dark:` variant tied to this toggle. If your app does not
+already define a selector-based dark variant, add this to your main stylesheet:
+
+```css
+@custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
+```
+
 ## Brand values
 
 - Primary: cyan-700 (`oklch(52% 0.105 223.128)`) in light mode, mixed with
