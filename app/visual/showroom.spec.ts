@@ -47,6 +47,35 @@ test.describe('showroom demos', () => {
     await expect.poll(placeholderColor).toBe('rgb(128, 128, 128)');
   });
 
+  test('fits the chart after expanding the sidebar with or without a theme change', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/#timeseries-chart');
+    const main = page.getByRole('main');
+    const chart = page.getByRole('img', { name: 'Requests over the last two minutes' });
+    const canvas = chart.locator('canvas').first();
+    await expect(canvas).toBeVisible();
+    const openWidth = await chart.evaluate((element) => element.clientWidth);
+    const canvasWidth = () => canvas.evaluate((element) => element.clientWidth);
+
+    for (const changeTheme of [false, true]) {
+      await page.getByRole('button', { name: 'Collapse sidebar' }).click();
+      await expect.poll(canvasWidth).toBeGreaterThan(openWidth);
+      if (changeTheme) {
+        await page.getByRole('button', { name: 'Dark theme' }).click();
+        await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark');
+      }
+      await page.getByRole('button', { name: 'Expand sidebar' }).click();
+
+      await expect.poll(() => chart.evaluate((element) => element.clientWidth)).toBe(openWidth);
+      await expect.poll(canvasWidth).toBe(openWidth);
+      await expect
+        .poll(() => main.evaluate((element) => element.scrollWidth - element.clientWidth))
+        .toBe(0);
+    }
+  });
+
   test('uses dark Switch colors when the theme overrides a light system preference', async ({
     page,
   }) => {
