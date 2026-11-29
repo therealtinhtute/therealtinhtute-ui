@@ -85,6 +85,43 @@ test('catalog matches registry items and links to executable pilot demos', async
   await expect(page.getByRole('listitem').filter({ hasText: 'api-gateway' })).toBeVisible();
 });
 
+test('serves a plain-text agent index and full component reference', async ({ request }) => {
+  const [index, full, catalog] = await Promise.all([
+    request.get('/llm.txt'),
+    request.get('/llm-full.txt'),
+    request.get('/agent-catalog.json'),
+  ]);
+  for (const response of [index, full, catalog]) {
+    expect(response.ok()).toBeTruthy();
+  }
+  for (const response of [index, full]) {
+    expect(response.headers()['content-type']).toBe('text/plain; charset=utf-8');
+  }
+
+  const { items }: { items: CatalogItem[] } = await catalog.json();
+  const indexText = await index.text();
+  const fullText = await full.text();
+  expect(indexText).toMatch(/^# mono UI\n\n> .+/);
+  expect(indexText).toContain('[Getting started](https://design.tinhtute.me/docs)');
+  expect(indexText).toContain('(https://design.tinhtute.me/llm-full.txt)');
+  expect(indexText).toContain('(https://design.tinhtute.me/agent-catalog.json)');
+  for (const item of items) {
+    expect(indexText).toContain(`- [${item.title}](${item.links.demo})`);
+  }
+
+  const sections = fullText.trimEnd().split('\n\n---\n\n');
+  expect(sections).toHaveLength(items.length);
+  for (const [i, item] of items.entries()) {
+    const section = sections[i];
+    expect(section.startsWith(`# ${item.title}\n\n`)).toBe(true);
+    expect(section).toContain(`Install: ${item.install}`);
+    if (item.description) expect(section).toContain(item.description);
+    if (item.props.length) expect(section).toContain('## Props');
+    if (item.example) expect(section).toContain(`\`\`\`tsx\n${item.example}\n\`\`\``);
+  }
+  expect(fullText).toContain('Default: secondary.');
+});
+
 test('preserves constant, array and object defaults in the catalog and Props tab', async ({
   page,
   request,

@@ -7,7 +7,7 @@ import { AGENT_GUIDES } from './agent-guides';
 import { getPropsBySlug } from './props';
 import { GROUPS } from './showroom-groups';
 
-const origin = 'https://design.tinhtute.me';
+export const SHOWROOM_ORIGIN = 'https://design.tinhtute.me';
 const namespace = '@therealtinhtute';
 const registryItems = new Map(registry.items.map((item) => [item.name, item]));
 
@@ -86,7 +86,10 @@ export function getCatalog(sources = readDemoSources()): CatalogItem[] {
         type: registryItem.type,
         description: registryItem.description ?? '',
         aliases: advice?.aliases ?? [],
-        links: { demo: origin + '/#' + slug, registry: origin + '/r/' + slug + '.json' },
+        links: {
+          demo: SHOWROOM_ORIGIN + '/#' + slug,
+          registry: SHOWROOM_ORIGIN + '/r/' + slug + '.json',
+        },
         install: 'pnpm dlx shadcn add ' + specs.map((name) => namespace + '/' + name).join(' '),
         props: props[slug] ?? [],
         example: demo?.example ?? null,

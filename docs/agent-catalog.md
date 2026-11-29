@@ -12,6 +12,11 @@ nghĩa là không có props riêng được trích xuất, không phải compone
 props; `defaultValue: null` là không có mặc định được trích xuất. Catalog không
 thay thế contract shadcn `/r/registry.json`.
 
+Agent cũng có thể đọc [`/llm.txt`](https://design.tinhtute.me/llm.txt) để tìm
+tài liệu, demo và các endpoint, hoặc
+[`/llm-full.txt`](https://design.tinhtute.me/llm-full.txt) để lấy lệnh cài,
+props và các ví dụ đã có dưới dạng Markdown thuần.
+
 | Pilot              | Nên dùng                                                                            | Tránh                                                                         |
 | ------------------ | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | Button             | Nút **Save changes** thực hiện lưu; dùng `loading` khi đang gửi.                    | Dùng Button cho URL điều hướng thay cho Link.                                 |
