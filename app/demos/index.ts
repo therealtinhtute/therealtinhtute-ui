@@ -2,6 +2,15 @@ import type { ComponentType } from 'react';
 
 import * as autocomplete from './autocomplete';
 import * as badge from './badge';
+import * as background from './background';
+import * as boatLoader from './boat-loader';
+import * as boatLoaders from './boat-loaders';
+import * as dotMatrix from './dot-matrix';
+import * as notice from './notice';
+import * as progressBar from './progress-bar';
+import * as skeleton from './skeleton';
+import * as spinner from './spinner';
+import * as statusDot from './status-dot';
 import * as banner from './banner';
 import * as breadcrumbs from './breadcrumbs';
 import * as bubbleMap from './bubble-map';
@@ -71,6 +80,15 @@ export interface DemoModule {
 export const DEMOS: Record<string, DemoModule> = {
   autocomplete,
   badge,
+  background,
+  'boat-loader': boatLoader,
+  'boat-loaders': boatLoaders,
+  'dot-matrix': dotMatrix,
+  notice,
+  'progress-bar': progressBar,
+  skeleton,
+  spinner,
+  'status-dot': statusDot,
   banner,
   breadcrumbs,
   'bubble-map': bubbleMap,

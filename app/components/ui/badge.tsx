@@ -95,6 +95,10 @@ export const KUMO_BADGE_VARIANTS = {
       classes: 'gap-1.5 bg-transparent text-kumo-default ring ring-kumo-hairline',
       description: 'Outlined badge with a colored circle dot indicating status',
     },
+    soft: {
+      classes: 'ring-1 ring-inset ring-current/10',
+      description: 'Quiet tinted label with a fine inset edge',
+    },
   },
   dotColor: {
     none: {
@@ -227,7 +231,7 @@ interface FilledBadgeProps extends BadgeBaseProps {
    *   accept icons.
    * @default "filled"
    */
-  appearance?: 'filled';
+  appearance?: 'filled' | 'soft';
   /** Icon from `@hugeicons/core-free-icons` or a React element. Rendered before children. */
   icon?: Icon | ReactNode;
 }
