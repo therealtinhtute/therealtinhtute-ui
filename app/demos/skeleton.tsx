@@ -1,5 +1,6 @@
 'use client';
 
+import { StatusPreview } from '@/components/status-preview';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export const notes =
@@ -7,9 +8,11 @@ export const notes =
 
 export function Demo() {
   return (
-    <div className="grid w-full max-w-xs gap-8">
-      <Skeleton />
-      <Skeleton avatar={false} lines={[100, 75, 90, 50]} label="Loading description" />
-    </div>
+    <StatusPreview>
+      <div className="grid w-full max-w-xs gap-8">
+        <Skeleton />
+        <Skeleton avatar={false} lines={[100, 75, 90, 50]} label="Loading description" />
+      </div>
+    </StatusPreview>
   );
 }

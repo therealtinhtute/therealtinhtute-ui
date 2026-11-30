@@ -1,5 +1,6 @@
 'use client';
 
+import { StatusPreview } from '@/components/status-preview';
 import { Spinner } from '@/components/ui/spinner';
 
 export const notes =
@@ -7,15 +8,17 @@ export const notes =
 
 export function Demo() {
   return (
-    <div className="flex items-center gap-6 text-kumo-default">
-      <Spinner />
-      <span className="inline-flex items-center gap-2 text-sm">
-        <Spinner aria-hidden="true" />
-        Saving changes…
-      </span>
-      <span className="text-kumo-brand">
-        <Spinner label="Connecting" />
-      </span>
-    </div>
+    <StatusPreview>
+      <div className="flex items-center gap-6 text-kumo-default">
+        <Spinner />
+        <span className="inline-flex items-center gap-2 text-sm">
+          <Spinner aria-hidden="true" />
+          Saving changes…
+        </span>
+        <span className="text-kumo-brand">
+          <Spinner label="Connecting" />
+        </span>
+      </div>
+    </StatusPreview>
   );
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { StatusPreview } from '@/components/status-preview';
 import { StatusDot } from '@/components/ui/status-dot';
 
 export const notes =
@@ -7,11 +8,13 @@ export const notes =
 
 export function Demo() {
   return (
-    <div className="flex flex-wrap gap-6">
-      <StatusDot pulse>Operational</StatusDot>
-      <StatusDot state="waiting">Deploying</StatusDot>
-      <StatusDot state="down">Down</StatusDot>
-      <StatusDot state="off">Paused</StatusDot>
-    </div>
+    <StatusPreview>
+      <div className="flex flex-wrap gap-6">
+        <StatusDot pulse>Operational</StatusDot>
+        <StatusDot state="waiting">Deploying</StatusDot>
+        <StatusDot state="down">Down</StatusDot>
+        <StatusDot state="off">Paused</StatusDot>
+      </div>
+    </StatusPreview>
   );
 }
