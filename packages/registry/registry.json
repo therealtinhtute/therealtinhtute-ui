@@ -8,7 +8,7 @@
       "name": "theme-default",
       "type": "registry:theme",
       "title": "Default",
-      "description": "Default @tinhtute/design theme — Kumo palette with cyan primary, Archivo + Google Sans Code + Xanh Mono, light + dark.",
+      "description": "Default @tinhtute/design theme — Kumo palette with cyan primary, Archivo + Google Sans Code + Literata, light + dark.",
       "cssVars": {
         "theme": {
           "--color-background": "var(--background)",
@@ -228,7 +228,7 @@
           "--radius": "0.625rem",
           "--font-sans": "Archivo, ui-sans-serif, sans-serif, system-ui",
           "--font-mono": "\"Google Sans Code\", ui-monospace, monospace",
-          "--font-serif": "\"Xanh Mono\", ui-monospace, monospace",
+          "--font-serif": "Literata, ui-serif, Georgia, serif",
           "--font-heading": "var(--font-serif)"
         },
         "dark": {

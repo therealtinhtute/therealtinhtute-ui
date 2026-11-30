@@ -48,7 +48,7 @@ already define a selector-based dark variant, add this to your main stylesheet:
   in dark.
 - Focus ring: `oklch(15% 0 0)` light, `oklch(93.5% 0 0)` dark.
 - Radius: `0.625rem`, scaled proportionally for `sm`/`md`/`lg`/`xl`.
-- Type: Archivo for sans, Google Sans Code for mono, Xanh Mono for the serif
+- Type: Archivo for sans, Google Sans Code for mono, Literata for the serif
   and heading slots.
 
 Surfaces, borders, and text follow Kumo 2.19.1, including its separate line

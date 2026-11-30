@@ -235,7 +235,7 @@ export function Playground({
               <main
                 id={DEMO_CONTENT_ID}
                 tabIndex={-1}
-                className="flex-1 overflow-y-auto px-4 py-8 sm:px-8 sm:py-10"
+                className="showroom-dither flex-1 overflow-y-auto px-4 py-8 sm:px-8 sm:py-10"
               >
                 <div className="mx-auto grid max-w-5xl gap-6 max-sm:grid-cols-1">
                   <div className="grid gap-2">
@@ -293,7 +293,7 @@ export function Playground({
                       >
                         <div
                           ref={previewRef}
-                          className="rounded-lg border border-dashed border-kumo-hairline bg-kumo-canvas p-4 max-sm:overflow-x-auto sm:p-6"
+                          className="showroom-dither rounded-lg border border-dashed border-kumo-hairline bg-kumo-canvas p-4 max-sm:overflow-x-auto sm:p-6"
                         >
                           {entry ? <entry.Demo /> : <Text>Unknown component.</Text>}
                         </div>
