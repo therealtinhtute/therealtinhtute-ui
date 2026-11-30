@@ -162,6 +162,7 @@ export function badgeVariants({
     // so only apply variant classes when we're not in dot mode.
     appearance === 'dot' ? '' : variantClasses,
     appearanceClasses,
+    appearance === 'soft' && variant === 'warning' && 'text-kumo-badge-orange-subtle',
   );
 }
 
@@ -226,6 +227,7 @@ interface FilledBadgeProps extends BadgeBaseProps {
   /**
    * Visual appearance of the badge.
    * - `"filled"` — Filled background using the variant color (default)
+   * - `"soft"` — Quiet tinted label with a fine inset edge.
    * - `"dot"` — Outlined badge with a colored circle dot. Only `success`,
    *   `warning`, `error`, and `neutral` variants show a dot. Dot badges do not
    *   accept icons.

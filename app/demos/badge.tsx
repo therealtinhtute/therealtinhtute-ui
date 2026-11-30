@@ -22,7 +22,7 @@ export function Demo() {
       <div className="flex flex-wrap gap-2">
         <Badge variant="primary">Primary</Badge>
         <Badge variant="success">Success</Badge>
-        <Badge variant="warning">Warning</Badge>
+        <Badge variant="warning" appearance="soft">Warning</Badge>
         <Badge variant="error">Error</Badge>
       </div>
     </div>

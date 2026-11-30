@@ -26,7 +26,7 @@ export function Notice({
       {...props}
       role={role ?? (tone === 'error' ? 'alert' : 'status')}
       className={cn(
-        'flex items-start gap-2.5 rounded-lg bg-kumo-recessed px-3 py-2 text-sm text-kumo-subtle',
+        'flex items-start gap-2.5 rounded-lg bg-kumo-recessed px-3 py-2 text-sm text-kumo-default',
         className,
       )}
     >
