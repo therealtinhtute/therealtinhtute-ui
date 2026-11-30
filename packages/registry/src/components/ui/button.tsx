@@ -53,7 +53,7 @@ export const KUMO_BUTTON_VARIANTS = {
   variant: {
     primary: {
       classes:
-        'bg-(--kumo-button-emphasis-bg) !text-white not-disabled:hover:bg-(--kumo-button-emphasis-hover) disabled:opacity-50',
+        'relative overflow-hidden bg-(--kumo-button-emphasis-bg) !text-white ring ring-(--kumo-button-emphasis-ring) focus:ring-(--kumo-button-emphasis-ring) focus-visible:ring-(--kumo-button-emphasis-ring) active:ring-(--kumo-button-emphasis-ring) disabled:opacity-50',
       description: 'High-emphasis button for primary actions',
     },
     secondary: {
@@ -62,12 +62,12 @@ export const KUMO_BUTTON_VARIANTS = {
       description: 'Default button style for most actions',
     },
     ghost: {
-      classes: 'text-kumo-default not-disabled:hover:bg-kumo-tint shadow-none bg-transparent',
+      classes: 'text-kumo-default not-disabled:hover:bg-kumo-tint shadow-none bg-inherit',
       description: 'Minimal button with no background',
     },
     destructive: {
       classes:
-        'bg-(--kumo-button-emphasis-bg) !text-white not-disabled:hover:bg-(--kumo-button-emphasis-hover) disabled:opacity-50',
+        'relative overflow-hidden bg-(--kumo-button-emphasis-bg) !text-white ring ring-(--kumo-button-emphasis-ring) focus:ring-(--kumo-button-emphasis-ring) focus-visible:ring-(--kumo-button-emphasis-ring) active:ring-(--kumo-button-emphasis-ring) disabled:opacity-50',
       description: 'Danger button for destructive actions like delete',
     },
     'secondary-destructive': {
@@ -171,12 +171,10 @@ const getEmphasisStyle = (variant: KumoButtonVariant) => {
   if (!token) return undefined;
 
   return {
-    '--kumo-button-emphasis-bg':
-      variant === 'destructive' ? `color-mix(in oklch, ${token}, black 15%)` : token,
-    '--kumo-button-emphasis-hover':
-      variant === 'destructive'
-        ? `color-mix(in oklch, ${token}, black 25%)`
-        : 'var(--color-kumo-brand-hover)',
+    '--kumo-button-emphasis-ring': `color-mix(in oklch, ${token}, black 10%)`,
+    '--kumo-button-emphasis-bg': `color-mix(in oklch, ${token}, white 30%)`,
+    '--kumo-button-emphasis-gradient-start': `color-mix(in oklch, ${token}, white 15%)`,
+    '--kumo-button-emphasis-gradient-end': token,
   } satisfies React.CSSProperties & Record<`--${string}`, string>;
 };
 
@@ -207,13 +205,32 @@ const toDisabledButtonProps = (
   return result as React.ButtonHTMLAttributes<HTMLButtonElement>;
 };
 
-const renderButtonContent = (iconNode: React.ReactNode, children: React.ReactNode) => {
+const renderButtonContent = (
+  variant: KumoButtonVariant,
+  iconNode: React.ReactNode,
+  children: React.ReactNode,
+) => {
   const childNode = children != null ? <span className="contents">{children}</span> : null;
+
+  if (!getEmphasisToken(variant)) {
+    return (
+      <>
+        {iconNode}
+        {childNode}
+      </>
+    );
+  }
 
   return (
     <>
-      {iconNode}
-      {childNode}
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 rounded-[inherit] bg-linear-to-b from-(--kumo-button-emphasis-gradient-start) to-(--kumo-button-emphasis-gradient-end) shadow-[inset_0_1px_0_0_var(--kumo-button-emphasis-bg)] group-hover:from-(--kumo-button-emphasis-bg)"
+      />
+      <span className="relative flex items-center gap-[inherit]">
+        {iconNode}
+        {childNode}
+      </span>
     </>
   );
 };
@@ -365,7 +382,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         type={type ?? 'button'}
         {...buttonProps}
       >
-        {renderButtonContent(iconNode, children)}
+        {renderButtonContent(variant, iconNode, children)}
       </button>
     );
 
@@ -479,7 +496,7 @@ export const LinkButton = React.forwardRef<HTMLAnchorElement, LinkButtonProps>(
         {...externalProps}
         {...props}
       >
-        {renderButtonContent(renderIconNode(IconComponent), children)}
+        {renderButtonContent(variant, renderIconNode(IconComponent), children)}
       </LinkComponent>
     );
 
