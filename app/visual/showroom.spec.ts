@@ -11,6 +11,23 @@ const slugs = readdirSync(demosDir)
   .sort();
 
 test.describe('showroom demos', () => {
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    test(`button press respects ${reducedMotion} motion preference`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion });
+      await page.goto('/#button');
+      const button = page.getByRole('button', { name: 'Primary', exact: true });
+      await button.focus();
+      await page.keyboard.down('Space');
+      const scale = () => button.evaluate((element) => getComputedStyle(element).scale);
+      try {
+        await expect.poll(scale).toBe(reducedMotion === 'reduce' ? 'none' : '0.97');
+      } finally {
+        await page.keyboard.up('Space');
+      }
+      await expect.poll(scale).toBe('none');
+    });
+  }
+
   for (const slug of slugs) {
     test(`${slug} (light)`, async ({ page }) => {
       await capture(page, `/#${slug}`, `${slug}-light`);
@@ -86,8 +103,8 @@ test.describe('showroom demos', () => {
         const sample = document.createElement('div');
         sample.style.backgroundColor = `var(${token})`;
         element.append(sample);
-        const matches = getComputedStyle(element).backgroundColor ===
-          getComputedStyle(sample).backgroundColor;
+        const matches =
+          getComputedStyle(element).backgroundColor === getComputedStyle(sample).backgroundColor;
         sample.remove();
         return matches;
       }, token);
@@ -188,7 +205,10 @@ test.describe('showroom demos', () => {
     await expect(theme).toHaveAttribute('aria-pressed', 'true');
     await page.reload();
     await expect(theme).toHaveAttribute('aria-pressed', 'true');
-    await page.getByRole('navigation', { name: 'Site' }).getByRole('link', { name: 'Docs' }).click();
+    await page
+      .getByRole('navigation', { name: 'Site' })
+      .getByRole('link', { name: 'Docs' })
+      .click();
     await expect(page.getByRole('heading', { name: 'Getting started' })).toBeVisible();
     await expect(theme).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('html')).toHaveClass(/\bdark\b/);
