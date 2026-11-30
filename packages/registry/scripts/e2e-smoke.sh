@@ -383,14 +383,14 @@ for item in button badge dialog chart; do
 done
 
 # --- 6. main consumer: full catalog add -------------------------------------
-step "scaffold main consumer + add all 63 items"
+step "scaffold main consumer + add all 72 items"
 cp -a "$BASE_CONSUMER" "$CONSUMER"
 ADD_ARGS=()
 for name in "${EXPECTED_NAMES[@]}"; do
   ADD_ARGS+=("@tinhtute/$name")
 done
 "${SHADCN[@]}" add "${ADD_ARGS[@]}" --cwd "$CONSUMER" -y
-ok "all 63 items added"
+ok "all 72 items added"
 
 cat > "$CONSUMER/src/main.tsx" <<'EOF'
 import { StrictMode, useState } from "react";
@@ -402,6 +402,14 @@ import { Badge } from "@/components/ui/badge";
 import { FilterBar } from "@/components/filter-bar";
 import { DataTable, type ColumnDef } from "@/components/data-table";
 import { Dashboard } from "@/components/dashboard";
+import { Background } from "@/components/ui/background";
+import { Notice } from "@/components/ui/notice";
+import { ProgressBar } from "@/components/ui/progress-bar";
+import { StatusDot } from "@/components/ui/status-dot";
+import { DotMatrix } from "@/components/ui/dot-matrix";
+import { BoatLoader } from "@/components/ui/boat-loader";
+import { Spinner } from "@/components/ui/spinner";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface Row {
   id: string;
@@ -441,6 +449,11 @@ function App() {
       <FilterBar value={q} onValueChange={setQ} filterLabel="Apply filter" />
       <DataTable columns={columns} data={rows} />
       <Dashboard />
+      <Background animated={false}><Notice tone="success" title="Ready.">Content loaded.</Notice></Background>
+      <Badge variant="success" appearance="soft">Live</Badge>
+      <StatusDot>Operational</StatusDot>
+      <ProgressBar label="Uploading" value={64} />
+      <DotMatrix /><BoatLoader /><Spinner /><Skeleton />
     </div>
   );
 }
@@ -458,6 +471,14 @@ expected_files=(
   "src/components/ui/button.tsx"
   "src/components/ui/badge.tsx"
   "src/components/ui/dialog.tsx"
+  "src/components/ui/background.tsx"
+  "src/components/ui/notice.tsx"
+  "src/components/ui/progress-bar.tsx"
+  "src/components/ui/status-dot.tsx"
+  "src/components/ui/dot-matrix.tsx"
+  "src/components/ui/boat-loader.tsx"
+  "src/components/ui/spinner.tsx"
+  "src/components/ui/skeleton.tsx"
   "src/lib/utils.ts"
 )
 for f in "${expected_files[@]}"; do

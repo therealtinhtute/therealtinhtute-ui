@@ -16,7 +16,6 @@ export function StatusPreview({ children }: { children: ReactNode }) {
         Animate preview
       </label>
       <div data-preview-motion={animated}>{children}</div>
-      <style>{`[data-preview-motion="false"] *{animation-play-state:paused!important}`}</style>
     </div>
   );
 }
