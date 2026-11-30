@@ -136,7 +136,7 @@ export function buttonVariants({
     // Base styles
     'group flex w-max shrink-0 items-center font-medium select-none',
     'border-0 shadow-xs',
-    'outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kumo-focus',
+    'outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kumo-focus',
     'transition-transform duration-fast ease-standard motion-safe:not-disabled:active:scale-[0.97] motion-reduce:transition-none',
     'cursor-pointer',
     // Disabled state

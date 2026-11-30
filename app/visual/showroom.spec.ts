@@ -17,6 +17,9 @@ test.describe('showroom demos', () => {
       await page.goto('/#button');
       const button = page.getByRole('button', { name: 'Primary', exact: true });
       await button.focus();
+      await expect(button).toBeFocused();
+      await expect(button).toHaveCSS('outline-style', 'solid');
+      await expect(button).toHaveCSS('outline-width', '2px');
       await page.keyboard.down('Space');
       const scale = () => button.evaluate((element) => getComputedStyle(element).scale);
       try {
