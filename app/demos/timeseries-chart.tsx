@@ -6,7 +6,7 @@ import { GridComponent, TooltipComponent } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
 import { ChartPalette } from '@/components/ui/chart/Color';
 import { TimeseriesChart } from '@/components/ui/timeseries-chart';
-import { useDarkTheme } from '@/components/theme-toggle';
+import { useDarkTheme } from '@/showroom/theme-toggle';
 
 echarts.use([LineChart, GridComponent, TooltipComponent, CanvasRenderer]);
 

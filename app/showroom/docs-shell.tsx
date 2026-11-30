@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { DocsToc } from '@/components/docs-toc';
-import { SiteBar, SiteBrand, SiteIndexLabel } from '@/components/site-frame';
-import { SkipLink } from '@/components/skip-link';
+import { DocsToc } from '@/showroom/docs-toc';
+import { SiteBar, SiteBrand, SiteIndexLabel } from '@/showroom/site-frame';
+import { SkipLink } from '@/showroom/skip-link';
 import type { Doc } from '@/lib/docs';
 
 const DOCS_CONTENT_ID = 'docs-content';
