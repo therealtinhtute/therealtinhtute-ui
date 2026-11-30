@@ -10,7 +10,7 @@ pnpm --filter @tinhtute/registry validate        # schema-check registry.json
 pnpm --filter @tinhtute/registry validate:build  # validate built output
 pnpm --filter @tinhtute/registry e2e             # consumer-install smoke test
 pnpm --filter app typecheck                             # next typegen + tsc --noEmit
-pnpm --filter app a11y                                  # axe sweep: 50 demos × light/dark + ⌘K palette
+pnpm --filter app a11y                                  # axe sweep: every demo × light/dark + docs + ⌘K palette
 pnpm --filter app visual                                # screenshot snapshots against committed baselines
 pnpm lint                                               # eslint, including the design-system rules
 pnpm -r build                                           # turbo build across the monorepo

@@ -19,6 +19,12 @@
       }
     ],
     "paths": {
+      "@/components": ["../packages/registry/src/components"],
+      "@/components/*": ["../packages/registry/src/components/*"],
+      "@/lib/link-provider": ["../packages/registry/src/lib/link-provider"],
+      "@/lib/portal-provider": ["../packages/registry/src/lib/portal-provider"],
+      "@/lib/resolve-variant": ["../packages/registry/src/lib/resolve-variant"],
+      "@/lib/utils": ["../packages/registry/src/lib/utils"],
       "@/*": ["./*"]
     }
   },

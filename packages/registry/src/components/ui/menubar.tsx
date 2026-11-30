@@ -30,7 +30,7 @@ const useMenuNavigation = ({ menuRef, direction = 'horizontal' }: UseMenuNavigat
       if (!activeElementRef.current) return;
 
       const currentIndex = focusableElements.indexOf(activeElementRef.current);
-      let nextIndex = currentIndex;
+      let nextIndex: number;
 
       const isHorizontal = direction === 'horizontal';
       const forwardKey = isHorizontal ? 'ArrowRight' : 'ArrowDown';

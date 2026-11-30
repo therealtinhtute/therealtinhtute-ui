@@ -1,6 +1,6 @@
 'use client';
 
-import { StatusPreview } from '@/components/status-preview';
+import { StatusPreview } from '@/showroom/status-preview';
 import { DotMatrix } from '@/components/ui/dot-matrix';
 
 export const notes =

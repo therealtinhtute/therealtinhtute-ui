@@ -8,7 +8,7 @@ import ts from 'typescript';
  *
  * Runs inside the server component during prerender: a single TypeScript
  * program parses the UI and block files in `packages/registry/src/components` (the
- * canonical component source — app copies are mirrors) with
+ * canonical component source, which the showroom imports directly) with
  * `react-docgen-typescript`, and the result is memoized per process.
  * Only plain serializable DTOs cross the server→client boundary.
  */

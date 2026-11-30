@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SiteBar } from '@/components/site-frame';
+import { SiteBar } from '@/showroom/site-frame';
 
 export default function NotFound() {
   return (

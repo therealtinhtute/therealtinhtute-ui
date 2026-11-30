@@ -6,9 +6,9 @@ import { Search01Icon as MagnifyingGlassIcon } from '@hugeicons/core-free-icons'
 import { Tabs } from '@base-ui/react/tabs';
 
 import Link from 'next/link';
-import { ComponentSearch } from '@/components/component-search';
-import { CopyForAgent } from '@/components/copy-for-agent';
-import { SkipLink } from '@/components/skip-link';
+import { ComponentSearch } from '@/showroom/component-search';
+import { CopyForAgent } from '@/showroom/copy-for-agent';
+import { SkipLink } from '@/showroom/skip-link';
 import { Button } from '@/components/ui/button';
 import { ClipboardText } from '@/components/ui/clipboard-text';
 import { Code } from '@/components/ui/code';
@@ -17,8 +17,8 @@ import { Text } from '@/components/ui/text';
 import { ToastProvider } from '@/components/ui/toasty';
 import { TooltipProvider } from '@/components/ui/tooltip';
 
-import { SiteBar, SiteBrand, SiteIndexLabel } from '@/components/site-frame';
-import { PropsTable } from '@/components/props-table';
+import { SiteBar, SiteBrand, SiteIndexLabel } from '@/showroom/site-frame';
+import { PropsTable } from '@/showroom/props-table';
 import { DEMOS } from '@/demos';
 import type { CatalogItem } from '@/lib/agent-catalog-model';
 import { GROUPS } from '@/lib/showroom-groups';

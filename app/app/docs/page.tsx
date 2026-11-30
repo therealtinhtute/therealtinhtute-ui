@@ -1,4 +1,4 @@
-import { DocsShell } from '@/components/docs-shell';
+import { DocsShell } from '@/showroom/docs-shell';
 import { assertDocsComplete, getDoc, getDocNeighbours, getDocs } from '@/lib/docs';
 import { renderMarkdown } from '@/lib/markdown';
 

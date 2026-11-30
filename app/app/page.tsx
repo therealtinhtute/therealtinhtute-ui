@@ -1,4 +1,4 @@
-import { Playground } from '@/components/playground';
+import { Playground } from '@/showroom/playground';
 import { getCatalog, readDemoSources } from '@/lib/agent-catalog';
 import { highlightCode } from '@/lib/highlight';
 

@@ -4,7 +4,7 @@
 
 ## What is this project?
 
-- `@tinhtute/design` is an open-source, source-first shadcn/ui registry and design system porting the full Kumo component catalog with custom `#124b68` brand tokens.
+- `@tinhtute/design` is an open-source, source-first shadcn/ui registry and design system porting the full Kumo component catalog with Kumo-derived tokens with a cyan primary.
 
 ## Who is it for?
 
@@ -34,4 +34,4 @@
 
 ## What are we working on right now?
 
-- plan: docs/plans/active/hugeicons-migration.md — latest completed: docs/plans/completed/props-api-tables.md
+- plan: no active plan file — latest completed: docs/plans/completed/kumo-alignment.md

@@ -9,7 +9,6 @@
 'use client';
 
 import * as React from 'react';
-import type { ColumnDef } from '@tanstack/react-table';
 import { type IconSvgElement as Icon } from '@hugeicons/react';
 import {
   Analytics01Icon as ChartBar,
@@ -21,7 +20,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { LayerCard } from '@/components/ui/layer-card';
-import { DataTable } from '@/components/data-table';
+import { DataTable, type DataTableColumnDef } from '@/components/data-table';
 
 const navItems: { icon: Icon; label: string; active?: boolean }[] = [
   { icon: SquaresFour, label: 'Overview', active: true },
@@ -48,7 +47,7 @@ interface Order {
   total: string;
 }
 
-const columns: ColumnDef<Order>[] = [
+const columns: DataTableColumnDef<Order>[] = [
   { accessorKey: 'id', header: 'Order' },
   { accessorKey: 'customer', header: 'Customer' },
   { accessorKey: 'status', header: 'Status' },

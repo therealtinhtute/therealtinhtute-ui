@@ -1,6 +1,6 @@
 # Kiểm chứng P0 — tìm, thử và cài
 
-Đối chiếu [kế hoạch cải thiện](improvement-plan.md) và [lần audit Kumo trước](plans/active/kumo-alignment.md#progress). Kết quả ở đây chỉ áp dụng cho các bề mặt đã kiểm, không phải chứng nhận accessibility toàn registry.
+Đối chiếu [kế hoạch cải thiện](archive/improvement-plan.md) và [lần audit Kumo trước](plans/completed/kumo-alignment.md#progress). Kết quả ở đây chỉ áp dụng cho các bề mặt đã kiểm, không phải chứng nhận accessibility toàn registry.
 
 ## Bàn phím, cảm ứng và dữ liệu biên
 
@@ -16,7 +16,7 @@ Các spec mới được chạy cùng suite `app/visual`, không thay assertion 
 
 ## Đối chiếu 15 quy tắc Kumo
 
-Giữ các ngoại lệ của [audit Kumo](plans/active/kumo-alignment.md#decisions); không thay token hoặc mở lại audit toàn bộ API.
+Giữ các ngoại lệ của [audit Kumo](plans/completed/kumo-alignment.md#decisions); không thay token hoặc mở lại audit toàn bộ API.
 
 | Quy tắc                                                                 | Đối chiếu phần thay đổi                                                                                                                      |
 | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |

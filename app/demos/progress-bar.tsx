@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { StatusPreview } from '@/components/status-preview';
+import { StatusPreview } from '@/showroom/status-preview';
 import { ProgressBar } from '@/components/ui/progress-bar';
 
 export const notes =

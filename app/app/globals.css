@@ -1,7 +1,8 @@
 @import 'tailwindcss';
+@source '../../packages/registry/src/components';
 @import 'tw-animate-css';
 @import './theme.css';
-@import '../components/ui/code.css';
+@import '../../packages/registry/src/components/ui/code.css';
 @import './docs/docs.css';
 
 @custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));

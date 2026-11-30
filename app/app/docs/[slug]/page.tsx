@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { DocsShell } from '@/components/docs-shell';
+import { DocsShell } from '@/showroom/docs-shell';
 import { getDoc, getDocNeighbours, getDocs, getDocSlugs } from '@/lib/docs';
 import { renderMarkdown } from '@/lib/markdown';
 

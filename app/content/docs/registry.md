@@ -39,8 +39,9 @@ Component conventions:
   tables from those exported types at prerender, so the docs cannot drift from
   the code.
 
-`packages/registry/src/components` is canonical; `app/components` mirrors it
-byte-for-byte so the showroom renders exactly what consumers install.
+`packages/registry/src/components` is canonical. The showroom imports that
+source directly through its TypeScript path aliases, so it renders exactly what
+consumers install without maintaining a copied mirror.
 
 ## Compose a worker inventory
 
@@ -81,14 +82,20 @@ server.
   `srcset` for density variants (or `picture` for art direction). For example:
 
   ```html
-  <img src="/worker-topology.png" srcset="/worker-topology@2x.png 2x"
-       width="320" height="180" alt="Two regions route traffic to the worker"
-       style="max-width: 100%; height: auto">
+  <img
+    src="/worker-topology.png"
+    srcset="/worker-topology@2x.png 2x"
+    width="320"
+    height="180"
+    alt="Two regions route traffic to the worker"
+    style="max-width: 100%; height: auto"
+  />
   ```
 
   If loading fails, use the app's image error handler to replace the broken
   image with text covering the same information. Use `alt=""` for decoration.
   Neither HTML alone nor the registry supplies an automatic fallback policy.
+
 - Use a structured `Banner` for longer notices; use its `action` slot for a
   supplementary action or an inline link when that fits better at narrow
   widths. A Banner is not automatically a live alert: reserve `role="alert"`

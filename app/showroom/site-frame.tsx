@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { ThemeToggle } from '@/components/theme-toggle';
+import { ThemeToggle } from '@/showroom/theme-toggle';
 
 type Section = 'showroom' | 'docs';
 

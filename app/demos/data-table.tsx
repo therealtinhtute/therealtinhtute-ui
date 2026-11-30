@@ -1,6 +1,6 @@
 'use client';
 
-import type { Column, ColumnDef } from '@tanstack/react-table';
+import type { Column } from '@tanstack/react-table';
 import {
   ArrowDown01Icon as CaretDownIcon,
   ArrowUpDownIcon as CaretUpDownIcon,
@@ -8,10 +8,10 @@ import {
 } from '@hugeicons/core-free-icons';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { DataTable } from '@/components/data-table';
+import { DataTable, dataTableFeatures, type DataTableColumnDef } from '@/components/data-table';
 
 export const notes =
-  'Sortable, selectable table built on @tanstack/react-table — pass `columns` (ColumnDef) and `data`; row selection, column visibility, and pagination are wired in. Opt a column into sorting by calling `column.toggleSorting` from its header.';
+  'Sortable, selectable table built on @tanstack/react-table — pass `columns` (DataTableColumnDef) and `data`; row selection, column visibility, and pagination are wired in. Opt a column into sorting by calling `column.toggleSorting` from its header.';
 
 interface Worker {
   name: string;
@@ -26,7 +26,13 @@ const statusVariant = {
   Error: 'error',
 } as const;
 
-function SortableHeader({ column, label }: { column: Column<Worker, unknown>; label: string }) {
+function SortableHeader({
+  column,
+  label,
+}: {
+  column: Column<typeof dataTableFeatures, Worker, unknown>;
+  label: string;
+}) {
   const sorted = column.getIsSorted();
 
   return (
@@ -41,7 +47,7 @@ function SortableHeader({ column, label }: { column: Column<Worker, unknown>; la
   );
 }
 
-const columns: ColumnDef<Worker>[] = [
+const columns: DataTableColumnDef<Worker>[] = [
   {
     accessorKey: 'name',
     header: ({ column }) => <SortableHeader column={column} label="Name" />,
