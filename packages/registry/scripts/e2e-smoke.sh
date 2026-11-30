@@ -3,7 +3,7 @@
 # e2e-smoke.sh — prove a fresh consumer can install the full @tinhtute/design
 # catalog from the locally built registry and render it with the theme.
 #
-# Flow: build+validate the registry -> exact-set of 63 names -> serve public/
+# Flow: build+validate the registry -> exact-set of 72 names -> serve public/
 # -> isolated add of button/badge/dialog/chart each in a fresh consumer
 # -> full-set add in the main consumer -> build -> CSS + license + lockfile
 # asserts -> SSR render-check.
@@ -25,8 +25,11 @@ FAILED=0
 
 EXPECTED_NAMES=(
   autocomplete
+  background
   badge
   banner
+  boat-loader
+  boat-loaders
   breadcrumbs
   bubble-map
   button
@@ -45,6 +48,7 @@ EXPECTED_NAMES=(
   date-range-picker
   delete-resource
   dialog
+  dot-matrix
   dropdown-menu
   empty
   field
@@ -63,16 +67,21 @@ EXPECTED_NAMES=(
   loader
   menubar
   meter
+  notice
   page-header
   pagination
   popover
+  progress-bar
   radio
   resource-list-page
   sankey-chart
   select
   sensitive-input
   sidebar
+  skeleton
   slider
+  spinner
+  status-dot
   surface
   switch
   table
@@ -298,8 +307,8 @@ pnpm --filter @tinhtute/registry build
 pnpm --filter @tinhtute/registry validate:build >/dev/null
 ok "registry built + schema-validated"
 
-# --- 2. exact-set of 63 names ----------------------------------------------
-step "exact-set: 63 registry names"
+# --- 2. exact-set of 72 names ----------------------------------------------
+step "exact-set: 72 registry names"
 BUILT_REGISTRY="$REGISTRY_PUBLIC/r/registry.json"
 if [ ! -f "$BUILT_REGISTRY" ]; then
   fail "missing $BUILT_REGISTRY"
@@ -308,9 +317,9 @@ fi
 GOT_SORTED="$(jq -r '.items[].name' "$BUILT_REGISTRY" | LC_ALL=C sort)"
 EXP_SORTED="$(printf '%s\n' "${EXPECTED_NAMES[@]}" | LC_ALL=C sort)"
 if [ "$GOT_SORTED" = "$EXP_SORTED" ]; then
-  ok "public/r/registry.json names = 63 catalog set"
+  ok "public/r/registry.json names = 72 catalog set"
 else
-  fail "public/r/registry.json names do not equal the 63-name catalog set"
+  fail "public/r/registry.json names do not equal the 72-name catalog set"
   printf 'missing:\n'
   comm -23 <(printf '%s\n' "$EXP_SORTED") <(printf '%s\n' "$GOT_SORTED") || true
   printf 'extra:\n'
