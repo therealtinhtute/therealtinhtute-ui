@@ -36,11 +36,11 @@ export const KUMO_BUTTON_VARIANTS = {
       description: 'Small button for secondary actions',
     },
     base: {
-      classes: 'h-9 gap-1.5 rounded-lg px-3 text-sm',
+      classes: 'h-9 gap-1.5 rounded-lg px-4 text-sm leading-5',
       description: 'Default button size',
     },
     lg: {
-      classes: 'h-10 gap-2 rounded-lg px-4 text-sm',
+      classes: 'h-10 gap-2 rounded-lg px-4 text-sm leading-5',
       description: 'Large button for primary CTAs',
     },
   },
@@ -53,7 +53,7 @@ export const KUMO_BUTTON_VARIANTS = {
   variant: {
     primary: {
       classes:
-        'relative overflow-hidden bg-(--kumo-button-emphasis-bg) !text-white ring ring-(--kumo-button-emphasis-ring) focus:ring-(--kumo-button-emphasis-ring) focus-visible:ring-(--kumo-button-emphasis-ring) active:ring-(--kumo-button-emphasis-ring) disabled:opacity-50',
+        'bg-(--kumo-button-emphasis-bg) !text-white not-disabled:hover:bg-(--kumo-button-emphasis-hover) disabled:opacity-50',
       description: 'High-emphasis button for primary actions',
     },
     secondary: {
@@ -62,12 +62,12 @@ export const KUMO_BUTTON_VARIANTS = {
       description: 'Default button style for most actions',
     },
     ghost: {
-      classes: 'text-kumo-default hover:bg-kumo-tint shadow-none bg-inherit',
+      classes: 'text-kumo-default not-disabled:hover:bg-kumo-tint shadow-none bg-transparent',
       description: 'Minimal button with no background',
     },
     destructive: {
       classes:
-        'relative overflow-hidden bg-(--kumo-button-emphasis-bg) !text-white ring ring-(--kumo-button-emphasis-ring) focus:ring-(--kumo-button-emphasis-ring) focus-visible:ring-(--kumo-button-emphasis-ring) active:ring-(--kumo-button-emphasis-ring) disabled:opacity-50',
+        'bg-(--kumo-button-emphasis-bg) !text-white not-disabled:hover:bg-(--kumo-button-emphasis-hover) disabled:opacity-50',
       description: 'Danger button for destructive actions like delete',
     },
     'secondary-destructive': {
@@ -136,7 +136,8 @@ export function buttonVariants({
     // Base styles
     'group flex w-max shrink-0 items-center font-medium select-none',
     'border-0 shadow-xs',
-    'focus:ring-kumo-focus/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-kumo-brand',
+    'outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kumo-focus',
+    'transition-transform duration-fast ease-standard not-disabled:active:scale-[0.97] motion-reduce:transition-none motion-reduce:transform-none',
     'cursor-pointer',
     // Disabled state
     'disabled:cursor-not-allowed disabled:text-kumo-subtle',
@@ -170,10 +171,12 @@ const getEmphasisStyle = (variant: KumoButtonVariant) => {
   if (!token) return undefined;
 
   return {
-    '--kumo-button-emphasis-ring': `color-mix(in oklch, ${token}, black 10%)`,
-    '--kumo-button-emphasis-bg': `color-mix(in oklch, ${token}, white 30%)`,
-    '--kumo-button-emphasis-gradient-start': `color-mix(in oklch, ${token}, white 15%)`,
-    '--kumo-button-emphasis-gradient-end': token,
+    '--kumo-button-emphasis-bg':
+      variant === 'destructive' ? `color-mix(in oklch, ${token}, black 15%)` : token,
+    '--kumo-button-emphasis-hover':
+      variant === 'destructive'
+        ? `color-mix(in oklch, ${token}, black 25%)`
+        : 'var(--color-kumo-brand-hover)',
   } satisfies React.CSSProperties & Record<`--${string}`, string>;
 };
 
@@ -204,32 +207,13 @@ const toDisabledButtonProps = (
   return result as React.ButtonHTMLAttributes<HTMLButtonElement>;
 };
 
-const renderButtonContent = (
-  variant: KumoButtonVariant,
-  iconNode: React.ReactNode,
-  children: React.ReactNode,
-) => {
+const renderButtonContent = (iconNode: React.ReactNode, children: React.ReactNode) => {
   const childNode = children != null ? <span className="contents">{children}</span> : null;
-
-  if (!getEmphasisToken(variant)) {
-    return (
-      <>
-        {iconNode}
-        {childNode}
-      </>
-    );
-  }
 
   return (
     <>
-      <span
-        aria-hidden="true"
-        className="absolute inset-0 rounded-[inherit] bg-linear-to-b from-(--kumo-button-emphasis-gradient-start) to-(--kumo-button-emphasis-gradient-end) shadow-[inset_0_1px_0_0_var(--kumo-button-emphasis-bg)] group-hover:from-(--kumo-button-emphasis-bg)"
-      />
-      <span className="relative flex items-center gap-1.5">
-        {iconNode}
-        {childNode}
-      </span>
+      {iconNode}
+      {childNode}
     </>
   );
 };
@@ -381,7 +365,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         type={type ?? 'button'}
         {...buttonProps}
       >
-        {renderButtonContent(variant, iconNode, children)}
+        {renderButtonContent(iconNode, children)}
       </button>
     );
 
@@ -495,7 +479,7 @@ export const LinkButton = React.forwardRef<HTMLAnchorElement, LinkButtonProps>(
         {...externalProps}
         {...props}
       >
-        {renderButtonContent(variant, renderIconNode(IconComponent), children)}
+        {renderButtonContent(renderIconNode(IconComponent), children)}
       </LinkComponent>
     );
 
