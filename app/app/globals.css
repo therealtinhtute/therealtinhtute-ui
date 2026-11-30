@@ -18,6 +18,11 @@ html[data-mode='dark'] {
   --sidebar-bg: var(--kumo-canvas);
 }
 
+/* Loading examples are intentionally still until the viewer enables motion. */
+[data-preview-motion='false'] * {
+  animation-play-state: paused !important;
+}
+
 html:not([data-mode='dark']) #showroom-search-shortcut {
   color: #666;
 }
