@@ -12,7 +12,7 @@ Frontend developers and product teams building modern web applications who need 
 
 ## Product Purpose
 
-Deliver an accessible, high-craft shadcn/ui registry and design system (`@tinhtute/design`) based on Kumo's component catalog with custom `#124b68` brand aesthetics and zero runtime vendor dependencies.
+Deliver an accessible, high-craft shadcn/ui registry and design system (`@tinhtute/design`) based on Kumo's component catalog with a Kumo-derived cyan brand aesthetic and zero runtime vendor dependencies.
 
 ## Positioning
 
@@ -24,16 +24,16 @@ Developers install components via `pnpm dlx shadcn add @tinhtute/{component}` di
 
 ## Capabilities and Constraints
 
-- 53 catalog items (44 UI components, 3 blocks, 3 patterns, 3 infra items).
+- 72 catalog items (62 UI components, 5 blocks, 2 composed patterns, 3 infra items).
 - Base UI primitives + Hugeicons icons.
 - Strict WCAG 2.1 AA accessibility compliance.
 - No `@cloudflare/kumo` runtime dependency for consumers.
-- Primary brand color: `#124b68` (`oklch(0.3917 0.0748 236.055)`).
+- Primary brand color: cyan-700 (`oklch(52% 0.105 223.128)`) in light mode, with cyan link ramps in both modes.
 
 ## Brand Commitments
 
 - Name: `@tinhtute/design` / `mono`
-- Brand accent: `#124b68` deep ocean blue
+- Brand accent: Kumo cyan
 - Neutral foundation with accessible light/dark mode contrast
 
 ## Product Principles

@@ -4,13 +4,13 @@
  *
  * Composes the registry's `Table`, `Checkbox`, `DropdownMenu`, and `Button`
  * primitives into a drop-in pattern for resource lists. Provide `columns`
- * (TanStack `ColumnDef`) and `data`; all interactive state is managed
+ * (`DataTableColumnDef`) and `data`; all interactive state is managed
  * internally. Pass a `toolbar` node (e.g. `FilterBar`) to render controls
  * above the table.
  *
  * @example
  * ```tsx
- * const columns: ColumnDef<Row>[] = [{ accessorKey: "name", header: "Name" }];
+ * const columns: DataTableColumnDef<Row>[] = [{ accessorKey: "name", header: "Name" }];
  * <DataTable columns={columns} data={rows} toolbar={<FilterBar ... />} />
  * ```
  */
@@ -18,25 +18,54 @@
 
 import * as React from 'react';
 import {
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  createFilteredRowModel,
+  createPaginatedRowModel,
+  createSortedRowModel,
+  filterFn_includesString,
   flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  tableFeatures,
+  useTable,
   type ColumnDef,
+  type ColumnVisibilityState,
+  type RowData,
   type SortingState,
-  type VisibilityState,
 } from '@tanstack/react-table';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { DropdownMenu } from '@/components/ui/dropdown-menu';
 import { Table } from '@/components/ui/table';
 
+/** Feature set wired into every DataTable instance. */
+export const dataTableFeatures = tableFeatures({
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  filteredRowModel: createFilteredRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  sortedRowModel: createSortedRowModel(),
+  filterFns: { includesString: filterFn_includesString },
+  sortFns: { alphanumeric: sortFn_alphanumeric },
+});
+
+export type DataTableFeatures = typeof dataTableFeatures;
+export type DataTableColumnDef<TData extends RowData, TValue = any> = ColumnDef<
+  DataTableFeatures,
+  TData,
+  TValue
+>;
+
 /** DataTable component props. */
-interface DataTableProps<TData, TValue> {
-  /** Column definitions (TanStack `ColumnDef`), including optional header/cell renderers */
-  columns: ColumnDef<TData, TValue>[];
+interface DataTableProps<TData extends RowData> {
+  /** Column definitions typed against the DataTable feature set */
+  columns: DataTableColumnDef<TData, any>[];
   /** Row data; selection, sorting, filtering, and pagination derive from this array */
   data: TData[];
   /** Optional controls rendered left of the Columns menu (e.g. `FilterBar`) */
@@ -47,16 +76,17 @@ interface DataTableProps<TData, TValue> {
  * Renders a data grid with a toolbar row, selectable rows, sortable headers,
  * a column-visibility menu, and Previous/Next pagination.
  */
-export function DataTable<TData, TValue>({
+export function DataTable<TData extends RowData>({
   columns,
   data,
   toolbar,
-}: DataTableProps<TData, TValue>) {
+}: DataTableProps<TData>) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
-  const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({});
+  const [columnVisibility, setColumnVisibility] = React.useState<ColumnVisibilityState>({});
   const [rowSelection, setRowSelection] = React.useState({});
 
-  const table = useReactTable({
+  const table = useTable({
+    features: dataTableFeatures,
     data,
     columns,
     state: {
@@ -68,10 +98,6 @@ export function DataTable<TData, TValue>({
     onSortingChange: setSorting,
     onColumnVisibilityChange: setColumnVisibility,
     onRowSelectionChange: setRowSelection,
-    getCoreRowModel: getCoreRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getSortedRowModel: getSortedRowModel(),
   });
 
   return (
@@ -159,7 +185,7 @@ export function DataTable<TData, TValue>({
       </div>
       <div className="flex items-center justify-end gap-2 py-4">
         <div className="flex-1 text-sm text-kumo-subtle">
-          Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount()}
+          Page {table.state.pagination.pageIndex + 1} of {table.getPageCount()}
         </div>
         <div className="flex gap-2">
           <Button

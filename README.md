@@ -2,10 +2,10 @@
 
 A source-first [shadcn](https://ui.shadcn.com) registry porting the Cloudflare
 Kumo component catalog — built on Base UI primitives and Hugeicons icons, with a
-design-token theme (`#124b68` brand). Components install directly into your
-source tree; there is no runtime dependency on `@cloudflare/kumo`.
+design-token theme (Kumo palette with a cyan primary). Components install
+directly into your source tree; there is no runtime dependency on `@cloudflare/kumo`.
 
-The registry ships 62 items: 53 UI primitives, 4 blocks, 2 patterns
+The registry ships 72 items: 62 UI primitives, 5 blocks, 2 composed patterns
 (`data-table`, `filter-bar`), the `theme-default` theme, the
 `third-party-licenses` attribution file, and the `utils` helper lib.
 
@@ -29,7 +29,8 @@ This is a pnpm + Turborepo monorepo:
 - `packages/registry` — canonical component sources and the registry builder
 - `packages/tokens` — theme/token generation
 - `app` — Next.js showroom (`mono`) previewing every component with usage
-  notes, copyable source, and install commands
+  notes, copyable source, and install commands; it imports the canonical
+  registry source directly instead of maintaining a component mirror
 
 Run the showroom:
 
@@ -43,11 +44,16 @@ pnpm --filter app dev
 Gate commands for changes (full list and project conventions in
 [`docs/PROJECT.md`](docs/PROJECT.md)):
 
+Toolchain notes: TanStack Table v9 is used by `data-table`. ESLint 10 and
+TypeScript 7 are intentionally not adopted yet: the ESLint plugins used through
+`eslint-config-next` still declare ESLint `<=9` peer ranges, and
+`typescript-eslint` currently supports TypeScript `<6.1`.
+
 ```bash
 pnpm --filter @tinhtute/registry validate        # schema-check registry.json
 pnpm --filter @tinhtute/registry validate:build  # validate built output
 pnpm --filter @tinhtute/registry e2e             # consumer-install smoke test
-pnpm --filter app a11y                                  # axe sweep: 50 demos × light/dark + ⌘K palette
+pnpm --filter app a11y                                  # axe sweep: every demo × light/dark + docs + ⌘K palette
 pnpm --filter app typecheck && pnpm lint && pnpm -r build
 ```
 

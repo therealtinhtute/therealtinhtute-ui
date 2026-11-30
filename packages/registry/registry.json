@@ -610,7 +610,7 @@
       "type": "registry:component",
       "title": "Data Table",
       "description": "A composable data table with sorting, selection, column visibility, and pagination, built on @tanstack/react-table.",
-      "dependencies": ["@tanstack/react-table@^8.21.2"],
+      "dependencies": ["@tanstack/react-table@^9.3.1"],
       "registryDependencies": [
         "@tinhtute/table",
         "@tinhtute/button",
@@ -647,7 +647,11 @@
       "type": "registry:block",
       "title": "Dashboard",
       "description": "A dashboard shell — sidebar navigation, stat cards, and a recent-orders data table.",
-      "dependencies": ["@hugeicons/react", "@hugeicons/core-free-icons", "@tanstack/react-table"],
+      "dependencies": [
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons",
+        "@tanstack/react-table@^9.3.1"
+      ],
       "registryDependencies": [
         "@tinhtute/layer-card",
         "@tinhtute/button",

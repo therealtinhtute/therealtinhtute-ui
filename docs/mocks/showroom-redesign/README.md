@@ -2,7 +2,7 @@
 
 Three throwaway directions for the showroom sit in this folder. `index.html` switches among them. Keys 1, 2, and 3 switch too.
 
-The operator picked A, Refine designeer. Decisions in `docs/plans/active/kumo-alignment.md` records that pick.
+The operator picked A, Refine designeer. Decisions in `docs/plans/completed/kumo-alignment.md` records that pick.
 
 ## Variants
 
