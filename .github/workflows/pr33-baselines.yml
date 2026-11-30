@@ -1,0 +1,27 @@
+name: Capture PR33 font baselines
+
+on:
+  push:
+    branches: [devin/1796032800-pr33-baselines]
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @tinhtute/registry build
+      - run: pnpm --filter app build
+      - run: pnpm --filter app exec playwright install --with-deps chromium
+      - run: pnpm --filter app visual --update-snapshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pr33-font-baselines
+          path: app/visual/__screenshots__
+          retention-days: 3
