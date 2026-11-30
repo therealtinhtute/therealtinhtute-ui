@@ -14,7 +14,7 @@
 
 - Sans: Archivo, ui-sans-serif, system-ui, sans-serif (`--font-sans`)
 - Mono: Google Sans Code, ui-monospace, monospace (`--font-mono`)
-- Serif / heading: Xanh Mono, ui-monospace, monospace (`--font-serif`, `--font-heading`)
+- Serif / heading: Literata, ui-serif, Georgia, serif (`--font-serif`, `--font-heading`)
 - Headings: Semibold, default tracking (Kumo `font-tracking`), fluid scale
 - Body: 14px base (`text-sm`), 1.5 line height
 

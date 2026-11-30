@@ -1,6 +1,6 @@
 {
   "name": "default",
-  "description": "Default @tinhtute/design theme — Kumo palette with cyan primary, Archivo + Google Sans Code + Xanh Mono, light + dark.",
+  "description": "Default @tinhtute/design theme — Kumo palette with cyan primary, Archivo + Google Sans Code + Literata, light + dark.",
   "radius": "0.625rem",
   "radiusScale": {
     "sm": 0.6,
@@ -85,7 +85,7 @@
     "fontFamily": {
       "sans": "Archivo, ui-sans-serif, sans-serif, system-ui",
       "mono": "\"Google Sans Code\", ui-monospace, monospace",
-      "serif": "\"Xanh Mono\", ui-monospace, monospace",
+      "serif": "Literata, ui-serif, Georgia, serif",
       "heading": "var(--font-serif)"
     }
   },

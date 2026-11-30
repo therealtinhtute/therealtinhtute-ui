@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Archivo, Google_Sans_Code, Xanh_Mono } from 'next/font/google';
+import { Archivo, Google_Sans_Code, Literata } from 'next/font/google';
 import './globals.css';
 
 const fontSans = Archivo({
@@ -16,8 +16,7 @@ const fontMono = Google_Sans_Code({
   fallback: ['ui-monospace', 'monospace'],
 });
 
-const fontSerif = Xanh_Mono({
-  weight: '400',
+const fontSerif = Literata({
   subsets: ['latin', 'vietnamese'],
   variable: '--font-serif',
   display: 'swap',

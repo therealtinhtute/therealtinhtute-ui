@@ -18,6 +18,17 @@ html[data-mode='dark'] {
   --sidebar-bg: var(--kumo-canvas);
 }
 
+/* A static ordered-dither tile: faint in either theme, behind content only. */
+.showroom-dither {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath fill='%23808080' fill-opacity='.1' d='M0 0h1v1H0zM4 0h1v1H4zM2 2h1v1H2zM6 2h1v1H6zM0 4h1v1H0zM4 4h1v1H4zM2 6h1v1H2zM6 6h1v1H6z'/%3E%3C/svg%3E");
+}
+
+@media (forced-colors: active) {
+  .showroom-dither {
+    background-image: none;
+  }
+}
+
 /* Loading examples are intentionally still until the viewer enables motion. */
 [data-preview-motion='false'] * {
   animation-play-state: paused !important;
