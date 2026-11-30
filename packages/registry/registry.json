@@ -632,11 +632,7 @@
       "title": "Filter Bar",
       "description": "A search input with clear button and a filter action — a reusable list-filtering pattern.",
       "dependencies": ["@hugeicons/react", "@hugeicons/core-free-icons"],
-      "registryDependencies": [
-        "@tinhtute/button",
-        "@tinhtute/input-group",
-        "@tinhtute/utils"
-      ],
+      "registryDependencies": ["@tinhtute/button", "@tinhtute/input-group", "@tinhtute/utils"],
       "files": [
         {
           "path": "src/components/filter-bar.tsx",
@@ -1686,6 +1682,150 @@
           "path": "src/components/file-upload.tsx",
           "type": "registry:block",
           "target": "components/file-upload.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "Status dot",
+      "description": "Inline labeled service states, with optional reduced-motion-safe pulsing.",
+      "dependencies": [],
+      "registryDependencies": ["@tinhtute/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/status-dot.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/status-dot.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "progress-bar",
+      "type": "registry:ui",
+      "title": "Progress bar",
+      "description": "Accessible task completion with determinate and indeterminate states.",
+      "dependencies": [],
+      "registryDependencies": ["@tinhtute/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/progress-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/progress-bar.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "notice",
+      "type": "registry:ui",
+      "title": "Notice",
+      "description": "Quiet local feedback with semantic dots and alert or status announcements.",
+      "dependencies": [],
+      "registryDependencies": ["@tinhtute/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/notice.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/notice.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Current-color loading ring with a reduced-motion static arc.",
+      "dependencies": [],
+      "registryDependencies": ["@tinhtute/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/spinner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dot-matrix",
+      "type": "registry:ui",
+      "title": "Dot matrix",
+      "description": "CSS-only 5×5 thinking indicator with six phase patterns.",
+      "dependencies": [],
+      "registryDependencies": ["@tinhtute/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/dot-matrix.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dot-matrix.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "boat-loader",
+      "type": "registry:ui",
+      "title": "Boat loader",
+      "description": "Original SVG sail, cargo and paper boat loading illustrations.",
+      "dependencies": [],
+      "registryDependencies": ["@tinhtute/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/boat-loader.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/boat-loader.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "boat-loaders",
+      "type": "registry:ui",
+      "title": "Boat loaders",
+      "description": "Three original boat waiting states sharing one BoatLoader API.",
+      "dependencies": [],
+      "registryDependencies": ["@tinhtute/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/boat-loader.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/boat-loader.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Stable avatar and text loading placeholders.",
+      "dependencies": [],
+      "registryDependencies": ["@tinhtute/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "background",
+      "type": "registry:ui",
+      "title": "Background",
+      "description": "17 original decorative Canvas 2D background studies with visibility-aware animation.",
+      "dependencies": [],
+      "registryDependencies": ["@tinhtute/utils"],
+      "files": [
+        {
+          "path": "src/components/ui/background.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/background.tsx"
         }
       ]
     }

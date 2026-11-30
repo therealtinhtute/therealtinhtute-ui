@@ -44,9 +44,26 @@ export const GROUPS: { title: string; items: NavItem[] }[] = [
     items: [
       ['text', 'Text'],
       ['code', 'Code'],
-      ['badge', 'Badge'],
       ['meter', 'Meter'],
     ],
+  },
+  {
+    title: 'Status',
+    items: [
+      ['badge', 'Badge'],
+      ['status-dot', 'Status dot'],
+      ['progress-bar', 'Progress bar'],
+      ['notice', 'Notice'],
+      ['spinner', 'Spinner'],
+      ['dot-matrix', 'Dot matrix'],
+      ['boat-loader', 'Boat loader'],
+      ['boat-loaders', 'Boat loaders'],
+      ['skeleton', 'Skeleton'],
+    ],
+  },
+  {
+    title: 'Backgrounds',
+    items: [['background', 'Background']],
   },
   {
     title: 'Feedback',
