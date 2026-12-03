@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
 import ts from 'typescript';
-import type { CatalogItem } from '../lib/agent-catalog-model';
+import type { CatalogItem, DemoCodePayload } from '../lib/agent-catalog-model';
 
 const pilots = [
   'button',
@@ -35,6 +35,38 @@ function validateExamples(items: CatalogItem[]) {
   const errors = ts.getPreEmitDiagnostics(program);
   expect(ts.formatDiagnosticsWithColorAndContext(errors, host)).toBe('');
 }
+
+test('keeps highlighted demo source out of the initial showroom HTML', async ({ request }) => {
+  const [pageResponse, codeResponse] = await Promise.all([
+    request.get('/'),
+    request.get('/demo-code/button'),
+  ]);
+  expect(pageResponse.ok()).toBeTruthy();
+  expect(codeResponse.ok()).toBeTruthy();
+
+  const html = await pageResponse.text();
+  expect(html).not.toContain("import { Button, LinkButton } from '@/components/ui/button';");
+  expect(html).not.toContain('class=\\"shiki');
+
+  const payload = (await codeResponse.json()) as DemoCodePayload;
+  expect(payload.source).toContain("import { Button, LinkButton } from '@/components/ui/button';");
+  expect(payload.html).toContain('shiki');
+  expect(payload.item.example).toContain('export default function Demo');
+});
+
+test('only offers agent copy for curated examples', async ({ page }) => {
+  await page.goto('/#grid');
+  await page.getByRole('tab', { name: 'Code' }).click();
+  const gridPanel = page.getByRole('tabpanel', { name: 'Code' });
+  await expect(gridPanel.getByText('grid.tsx')).toBeVisible();
+  await expect(gridPanel.getByRole('button', { name: 'Copy for agent' })).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Button', exact: true }).click();
+  await page.getByRole('tab', { name: 'Code' }).click();
+  await expect(
+    page.getByRole('tabpanel', { name: 'Code' }).getByRole('button', { name: 'Copy for agent' }),
+  ).toBeVisible();
+});
 
 test('catalog matches registry items and links to executable pilot demos', async ({
   request,

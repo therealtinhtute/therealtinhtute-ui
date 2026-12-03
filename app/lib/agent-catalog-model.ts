@@ -22,6 +22,17 @@ export interface CatalogItem {
   guide: AgentGuide | null;
 }
 
+export type ShowroomCatalogItem = Pick<
+  CatalogItem,
+  'slug' | 'title' | 'group' | 'description' | 'aliases' | 'props'
+>;
+
+export interface DemoCodePayload {
+  source: string;
+  html: string;
+  item: CatalogItem;
+}
+
 export const CATALOG_PATH = '/agent-catalog.json';
 
 export function agentContext(item: CatalogItem): string {

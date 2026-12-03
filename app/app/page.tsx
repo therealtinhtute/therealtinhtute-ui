@@ -1,14 +1,6 @@
 import { Playground } from '@/showroom/playground';
-import { getCatalog, readDemoSources } from '@/lib/agent-catalog';
-import { highlightCode } from '@/lib/highlight';
+import { getShowroomCatalog } from '@/lib/agent-catalog';
 
-export default async function Home() {
-  const sources = readDemoSources();
-  const highlighted: Record<string, string> = {};
-  await Promise.all(
-    Object.entries(sources).map(async ([slug, source]) => {
-      highlighted[slug] = await highlightCode(source, 'tsx');
-    }),
-  );
-  return <Playground sources={sources} highlighted={highlighted} catalog={getCatalog(sources)} />;
+export default function Home() {
+  return <Playground catalog={getShowroomCatalog()} />;
 }
