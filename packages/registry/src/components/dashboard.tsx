@@ -106,6 +106,7 @@ export function Dashboard() {
   const [exportState, setExportState] = React.useState<'idle' | 'exporting' | 'ready'>('idle');
   const [reportDraft, setReportDraft] = React.useState(false);
   const [reportScheduled, setReportScheduled] = React.useState(false);
+  const newReportButtonRef = React.useRef<HTMLButtonElement>(null);
 
   const exportWorkers = () => {
     setExportState('exporting');
@@ -113,6 +114,7 @@ export function Dashboard() {
   };
 
   const discardReportDraft = () => {
+    newReportButtonRef.current?.focus();
     setReportDraft(false);
     setReportScheduled(false);
   };
@@ -164,6 +166,7 @@ export function Dashboard() {
                   Export inventory
                 </Button>
                 <Button
+                  ref={newReportButtonRef}
                   variant="primary"
                   aria-expanded={reportDraft}
                   onClick={() => setReportDraft(true)}
