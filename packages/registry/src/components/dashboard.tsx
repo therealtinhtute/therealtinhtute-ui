@@ -196,11 +196,9 @@ export function Dashboard() {
                   Weekly summary of paused workers, error budget, and invocation volume. Nothing
                   leaves this browser demo.
                 </p>
-                {reportScheduled ? (
-                  <p className="text-sm text-kumo-success">
-                    Weekly report scheduled for Monday 09:00 UTC.
-                  </p>
-                ) : null}
+                <p aria-live="polite" className="min-h-5 text-sm text-kumo-success">
+                  {reportScheduled ? 'Weekly report scheduled for Monday 09:00 UTC.' : ''}
+                </p>
                 <div className="flex flex-wrap gap-2">
                   <Button size="sm" variant="primary" onClick={() => setReportScheduled(true)}>
                     Schedule weekly report
