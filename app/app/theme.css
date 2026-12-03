@@ -216,7 +216,7 @@
   --text-color-kumo-badge-teal-subtle: oklch(43.7% 0.078 188.216);
   --text-color-kumo-badge-neutral-subtle: oklch(26.9% 0 0);
   --text-color-kumo-badge-inverted: #fff;
-  --radius: 0.375rem;
+  --radius: 4px;
   --font-sans: Archivo, ui-sans-serif, sans-serif, system-ui;
   --font-mono: 'Google Sans Code', ui-monospace, monospace;
   --font-serif: Literata, ui-serif, Georgia, serif;
