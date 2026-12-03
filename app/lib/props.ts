@@ -34,8 +34,6 @@ const REGISTRY_UI_DIR = path.resolve(process.cwd(), '../packages/registry/src/co
 const REGISTRY_BLOCK_DIR = path.dirname(REGISTRY_UI_DIR);
 const REGISTRY_TSCONFIG = path.resolve(process.cwd(), '../packages/registry/tsconfig.json');
 
-const MAX_TYPE_TEXT = 80;
-
 /** Names of components that had props inherited from node_modules types. */
 const domPropParents = new Set<string>();
 
@@ -48,22 +46,33 @@ function isOwnProp(prop: PropItem, component: { name: string }): boolean {
   return true;
 }
 
-/** Render a docgen type as compact, readable union/intersection text. */
-function typeText(type: PropItem['type']): string {
-  let text = type.name;
+function unionText(type: PropItem['type']): string | undefined {
   if ((type.name === 'enum' || type.name === 'union') && Array.isArray(type.value)) {
-    text = type.value.map((v: { value?: string; name?: string }) => v.value ?? v.name).join(' | ');
+    return type.value.map((v: { value?: string; name?: string }) => v.value ?? v.name).join(' | ');
   }
-  if (text.length <= MAX_TYPE_TEXT) return text;
-  const cut = text.slice(0, MAX_TYPE_TEXT);
-  return `${cut.slice(0, Math.max(cut.lastIndexOf(' | '), 0) || MAX_TYPE_TEXT)} | …`;
 }
 
-function toRows(props: Record<string, PropItem>, defaults?: Map<string, string>): PropRow[] {
+/** Render a docgen type without discarding any of its source text. */
+function typeText(type: PropItem['type'], aliases?: Map<string, string>): string {
+  const union = unionText(type);
+  if (type.raw) {
+    const localAlias = aliases?.get(type.raw);
+    if (localAlias) return localAlias;
+    if (type.value?.length === 1 && union) return union;
+    return type.raw;
+  }
+  return union ?? type.name;
+}
+
+function toRows(
+  props: Record<string, PropItem>,
+  defaults?: Map<string, string>,
+  aliases?: Map<string, string>,
+): PropRow[] {
   return Object.values(props)
     .map((prop) => ({
       name: prop.name,
-      type: typeText(prop.type),
+      type: typeText(prop.type, aliases),
       required: prop.required,
       defaultValue: defaults?.get(prop.name) ?? null,
       description: prop.description ?? '',
@@ -163,6 +172,39 @@ function sourceDefaults(file: string): Map<string, Map<string, string>> {
   return defaults;
 }
 
+function registryCompilerOptions(): ts.CompilerOptions {
+  const basePath = path.dirname(REGISTRY_TSCONFIG);
+  const { config, error } = ts.readConfigFile(REGISTRY_TSCONFIG, (file) =>
+    readFileSync(file, 'utf8'),
+  );
+  if (error) throw new Error(ts.flattenDiagnosticMessageText(error.messageText, '\n'));
+  const { options, errors } = ts.parseJsonConfigFileContent(
+    config,
+    ts.sys,
+    basePath,
+    {},
+    REGISTRY_TSCONFIG,
+  );
+  if (errors.length) throw new Error(ts.flattenDiagnosticMessageText(errors[0].messageText, '\n'));
+  return options;
+}
+
+function sourceTypeAliases(file: string): Map<string, string> {
+  const source = ts.createSourceFile(
+    file,
+    readFileSync(file, 'utf8'),
+    ts.ScriptTarget.Latest,
+    true,
+  );
+  const aliases = new Map<string, string>();
+  for (const statement of source.statements) {
+    if (ts.isTypeAliasDeclaration(statement)) {
+      aliases.set(statement.name.text, statement.type.getText(source));
+    }
+  }
+  return aliases;
+}
+
 let cache: PropsBySlug | null = null;
 
 /**
@@ -186,14 +228,28 @@ export function getPropsBySlug(): PropsBySlug {
       .filter((f) => f.endsWith('.tsx'))
       .map((f) => path.join(dir, f)),
   );
-  const docs = parser.parse(files);
+  const compilerOptions = registryCompilerOptions();
+  const docs = parser.parseWithProgramProvider(files, () => {
+    const program = ts.createProgram(files, compilerOptions);
+    const checker = program.getTypeChecker();
+    const typeToString = checker.typeToString.bind(checker);
+    // react-docgen calls `typeToString` without format flags on this shared checker.
+    checker.typeToString = (type, enclosingDeclaration, flags) =>
+      typeToString(type, enclosingDeclaration, flags ?? ts.TypeFormatFlags.NoTruncation);
+    return program;
+  });
   const defaults = new Map(files.map((file) => [file, sourceDefaults(file)]));
+  const aliases = new Map(files.map((file) => [file, sourceTypeAliases(file)]));
   cache = {};
   for (const doc of docs) {
     // Skip non-component exports docgen picks up (e.g. `buttonVariants`).
     if (!/^[A-Z]/.test(doc.displayName)) continue;
     const slug = path.basename(doc.filePath, '.tsx');
-    const rows = toRows(doc.props, defaults.get(doc.filePath)?.get(doc.displayName));
+    const rows = toRows(
+      doc.props,
+      defaults.get(doc.filePath)?.get(doc.displayName),
+      aliases.get(doc.filePath),
+    );
     if (rows.length === 0) continue;
     (cache[slug] ??= []).push({
       displayName: doc.displayName,
