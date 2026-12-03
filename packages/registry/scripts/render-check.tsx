@@ -48,9 +48,9 @@ const expected = [
   'Apply filter', // filter-bar
   'Ada', // data-table row
   'Grace', // data-table row
-  'Dashboard', // dashboard block
-  'Recent orders', // dashboard layer-card
-  'ORD-001', // dashboard recent-orders table
+  'Worker fleet', // dashboard block
+  'Worker inventory', // dashboard layer-card
+  'api-gateway', // dashboard worker inventory table
   'Choose files', // file-upload block
 ];
 
