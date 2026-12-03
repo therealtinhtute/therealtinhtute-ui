@@ -187,7 +187,7 @@ test('reveals and copies complete prop types without mobile page overflow', asyn
   await row.getByRole('button', { name: 'Copy complete type for variant' }).click();
   await expect(row.getByText('Copied', { exact: true })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(variantType);
-  expect(await page.getByRole('main').evaluate((el) => el.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
 test('preserves constant, array and object defaults in the catalog and Props tab', async ({

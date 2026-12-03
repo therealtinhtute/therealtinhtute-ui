@@ -81,7 +81,7 @@ function PropTypeValue({ propName, type }: { propName: string; type: string }) {
   };
 
   return (
-    <div className="flex w-60 max-w-full items-start gap-2">
+    <div className="flex w-48 max-w-full items-start gap-2 sm:w-60">
       <code
         ref={typeRef}
         id={typeId}
