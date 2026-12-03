@@ -21,7 +21,7 @@ export function Demo() {
           </p>
         }
       />
-      <div className="h-140 min-w-0 max-w-full overflow-auto rounded-md ring ring-kumo-line">
+      <div className="h-140 min-w-0 max-w-full overflow-x-hidden overflow-y-auto rounded-md ring ring-kumo-line">
         <Dashboard />
       </div>
     </div>

@@ -646,7 +646,7 @@
       "name": "dashboard",
       "type": "registry:block",
       "title": "Dashboard",
-      "description": "A dashboard shell — sidebar navigation, stat cards, and a recent-orders data table.",
+      "description": "A worker operations dashboard shell — responsive navigation, fleet health cards, and an inventory data table.",
       "dependencies": [
         "@hugeicons/react",
         "@hugeicons/core-free-icons",

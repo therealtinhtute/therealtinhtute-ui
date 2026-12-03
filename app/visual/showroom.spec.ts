@@ -15,7 +15,7 @@ test.describe('showroom demos', () => {
     test(`button press respects ${reducedMotion} motion preference`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion });
       await page.goto('/#button');
-      const button = page.getByRole('button', { name: 'Primary', exact: true });
+      const button = page.getByRole('button', { name: 'Save draft', exact: true });
       await button.focus();
       await expect(button).toBeFocused();
       await expect(button).toHaveCSS('outline-style', 'solid');
@@ -287,6 +287,39 @@ test.describe('showroom demos', () => {
     await page.getByRole('button', { name: /Dark theme/ }).focus();
     await expect(day).not.toBeFocused();
     await expect(day).not.toHaveCSS('background-color', unselectedBackground);
+  });
+
+  test('dashboard demo actions are local and fit a 390px viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/#dashboard');
+
+    const exportButton = page.getByRole('button', { name: 'Export inventory' });
+    await exportButton.scrollIntoViewIfNeeded();
+    await exportButton.click();
+    await expect(page.getByText('Export ready: worker-fleet-inventory.csv')).toBeVisible();
+
+    await page.getByRole('button', { name: 'New report' }).click();
+    await expect(page.getByText('Report draft', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Schedule weekly report' }).click();
+    await expect(page.getByText('Weekly report scheduled for Monday 09:00 UTC.')).toBeVisible();
+
+    const metrics = page.getByRole('button', { name: 'Metrics' });
+    await metrics.click();
+    await expect(metrics).toHaveAttribute('aria-current', 'page');
+    await expect(
+      page.getByText('Error budget and invocation trends across the fleet.'),
+    ).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  });
+
+  test('button examples fit a 390px viewport without horizontal page overflow', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/#button');
+    await expect(page.getByRole('heading', { name: 'Button' })).toBeVisible();
+    await page.getByRole('link', { name: 'Configure registry' }).scrollIntoViewIfNeeded();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   });
 
   test('docs pages', async ({ page }) => {
