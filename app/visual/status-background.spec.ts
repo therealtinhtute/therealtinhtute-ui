@@ -19,7 +19,8 @@ test('task progress exposes completion without inventing an indeterminate value'
 
 test('status previews have a local pause and respect reduced motion', async ({ page }) => {
   await page.goto('/#spinner');
-  const spinner = page.getByRole('status', { name: 'Loading', exact: true });
+  await expect(page.getByRole('heading', { name: 'Spinner' })).toBeVisible();
+  const spinner = page.getByRole('tabpanel').getByRole('status', { name: 'Loading', exact: true });
   await expect(spinner).toHaveCSS('animation-play-state', 'paused');
   const animate = page.getByRole('checkbox', { name: 'Animate preview' });
   await expect(async () => {
