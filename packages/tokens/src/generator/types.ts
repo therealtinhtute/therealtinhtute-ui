@@ -31,7 +31,7 @@ export interface Theme {
   description?: string;
   /** Semantic color tokens per mode (oklch values). */
   colors: ThemeColors;
-  /** Single source radius (e.g. "0.375rem"); derived scale uses this. */
+  /** Single source radius (e.g. "4px"); derived scale uses this. */
   radius: string;
   /** Radius scale multipliers -> --radius-{key}: calc(var(--radius) * {mult}). */
   radiusScale?: Record<string, number>;

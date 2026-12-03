@@ -47,7 +47,7 @@ already define a selector-based dark variant, add this to your main stylesheet:
   10% black in dark mode. Primary links use cyan-800 in light and cyan-400
   in dark.
 - Focus ring: `oklch(15% 0 0)` light, `oklch(93.5% 0 0)` dark.
-- Radius: `0.375rem`, scaled proportionally for `sm`/`md`/`lg`/`xl`.
+- Radius: `4px`, scaled proportionally for `sm`/`md`/`lg`/`xl`.
 - Type: Archivo for sans, Google Sans Code for mono, Literata for the serif
   and heading slots.
 
