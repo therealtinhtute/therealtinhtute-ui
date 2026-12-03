@@ -31,7 +31,7 @@ function ExampleSection({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="grid scroll-mt-6 gap-3">
+    <section id={id} tabIndex={-1} className="grid scroll-mt-6 gap-3">
       <div className="grid gap-1">
         <h3 className="text-sm font-medium text-kumo-default">{title}</h3>
         <p className="text-sm text-kumo-subtle">{description}</p>
@@ -50,9 +50,11 @@ export function Demo() {
             key={section.id}
             type="button"
             className="rounded-full px-2.5 py-1 font-mono text-xs text-kumo-subtle ring ring-kumo-line transition-colors duration-fast ease-standard hover:text-kumo-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kumo-focus"
-            onClick={() =>
-              document.getElementById(section.id)?.scrollIntoView({ block: 'nearest' })
-            }
+            onClick={() => {
+              const target = document.getElementById(section.id);
+              target?.scrollIntoView({ block: 'start' });
+              target?.focus({ preventScroll: true });
+            }}
           >
             {section.label}
           </button>
