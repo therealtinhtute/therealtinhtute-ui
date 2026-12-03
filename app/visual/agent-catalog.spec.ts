@@ -151,6 +151,16 @@ test('reveals and copies complete prop types without mobile page overflow', asyn
     .find(({ name }) => name === 'toastManager')?.type;
   expect(toastManagerType).toContain('promise: <T>(promise: Promise<T>');
   expect(toastManagerType).not.toContain('Promise<...>');
+  const popoverAlignType = items
+    .find(({ slug }) => slug === 'popover')
+    ?.props.find(({ displayName }) => displayName === 'PopoverContent')
+    ?.props.find(({ name }) => name === 'align')?.type;
+  expect(popoverAlignType).toBe("'start' | 'center' | 'end'");
+  const itemHighlightedType = items
+    .find(({ slug }) => slug === 'command-palette')
+    ?.props.flatMap(({ props }) => props)
+    .find(({ name }) => name === 'onItemHighlighted')?.type;
+  expect(itemHighlightedType).toContain('item: TGroup | undefined');
 
   await page.goto('/#button');
   await page.getByRole('tab', { name: 'Props' }).click();
