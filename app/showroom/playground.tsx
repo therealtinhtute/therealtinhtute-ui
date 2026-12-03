@@ -20,7 +20,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { SiteBar, SiteBrand, SiteIndexLabel } from '@/showroom/site-frame';
 import { PropsTable } from '@/showroom/props-table';
 import { DEMOS } from '@/demos';
-import type { CatalogItem } from '@/lib/agent-catalog-model';
+import type { DemoCodePayload, ShowroomCatalogItem } from '@/lib/agent-catalog-model';
 import { GROUPS } from '@/lib/showroom-groups';
 
 const DEMO_CONTENT_ID = 'showroom-demo';
@@ -105,18 +105,12 @@ function ShowroomSidebarMenu({
   );
 }
 
-export function Playground({
-  sources,
-  highlighted,
-  catalog,
-}: {
-  sources: Record<string, string>;
-  highlighted: Record<string, string>;
-  catalog: CatalogItem[];
-}) {
+export function Playground({ catalog }: { catalog: ShowroomCatalogItem[] }) {
   const [slug, setSlug] = useState<Slug | null>('button');
   const [view, setView] = useState<View>('demo');
   const [searchOpen, setSearchOpen] = useState(false);
+  const [codePayloads, setCodePayloads] = useState<Record<Slug, DemoCodePayload>>({});
+  const [codeErrors, setCodeErrors] = useState<Record<Slug, boolean>>({});
   const titleRef = useRef<HTMLHeadingElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const searchTriggerRef = useRef<HTMLButtonElement>(null);
@@ -136,6 +130,31 @@ export function Playground({
     window.addEventListener('keydown', handleShortcut);
     return () => window.removeEventListener('keydown', handleShortcut);
   }, [searchOpen]);
+
+  useEffect(() => {
+    if (view !== 'code' || slug === null || codePayloads[slug] || codeErrors[slug]) return;
+    let cancelled = false;
+
+    fetch(`/demo-code/${encodeURIComponent(slug)}`)
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Could not load the component source');
+        return (await response.json()) as DemoCodePayload;
+      })
+      .then((payload) => {
+        if (!cancelled) {
+          setCodePayloads((current) => ({ ...current, [slug]: payload }));
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setCodeErrors((current) => ({ ...current, [slug]: true }));
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [view, slug, codePayloads, codeErrors]);
 
   // A deep link (`/#slug`) always opens on the Demo view.
   useEffect(() => {
@@ -159,6 +178,8 @@ export function Playground({
   }, []);
 
   const item = catalog.find((item) => item.slug === slug);
+  const codePayload = slug === null ? undefined : codePayloads[slug];
+  const codeError = slug === null ? false : Boolean(codeErrors[slug]);
   const title = item?.title ?? 'Component not found';
   const group = GROUPS.find((group) => group.items.some(([id]) => id === slug));
 
@@ -318,13 +339,43 @@ export function Playground({
                             >
                               Configure the registry
                             </Link>
-                            {item?.example && <CopyForAgent key={item.slug} item={item} />}
-                            <Code.Block
-                              html={highlighted[slug]}
-                              code={sources[slug] ?? ''}
-                              lang="tsx"
-                              title={`${slug}.tsx`}
-                            />
+                            {codePayload && (
+                              <CopyForAgent key={codePayload.item.slug} item={codePayload.item} />
+                            )}
+                            {codePayload ? (
+                              <Code.Block
+                                html={codePayload.html}
+                                code={codePayload.source}
+                                lang="tsx"
+                                title={`${slug}.tsx`}
+                              />
+                            ) : codeError ? (
+                              <div className="grid gap-3 rounded-md border border-kumo-fill bg-kumo-base p-4">
+                                <p role="alert" className="text-sm text-kumo-default">
+                                  Could not load the component source.
+                                </p>
+                                <Button
+                                  type="button"
+                                  variant="secondary"
+                                  size="sm"
+                                  className="w-fit"
+                                  onClick={() => {
+                                    if (slug === null) return;
+                                    setCodeErrors((current) => {
+                                      const next = { ...current };
+                                      delete next[slug];
+                                      return next;
+                                    });
+                                  }}
+                                >
+                                  Try again
+                                </Button>
+                              </div>
+                            ) : (
+                              <p role="status" className="text-sm text-kumo-subtle">
+                                Loading highlighted source…
+                              </p>
+                            )}
                           </>
                         ) : (
                           <Text>Unknown component.</Text>
