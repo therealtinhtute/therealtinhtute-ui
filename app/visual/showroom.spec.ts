@@ -301,7 +301,13 @@ test.describe('showroom demos', () => {
     await page.getByRole('button', { name: 'New report' }).click();
     await expect(page.getByText('Report draft', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Schedule weekly report' }).click();
-    await expect(page.getByText('Weekly report scheduled for Monday 09:00 UTC.')).toBeVisible();
+    const confirmation = page.getByText('Weekly report scheduled for Monday 09:00 UTC.');
+    await expect(confirmation).toBeVisible();
+    await expect(confirmation).toHaveAttribute('aria-live', 'polite');
+
+    await page.getByRole('button', { name: 'Discard draft' }).click();
+    await expect(page.getByRole('button', { name: 'New report' })).toBeFocused();
+    await page.getByRole('button', { name: 'New report' }).click();
 
     const metrics = page.getByRole('button', { name: 'Metrics' });
     await metrics.click();
@@ -318,6 +324,8 @@ test.describe('showroom demos', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/#button');
     await expect(page.getByRole('heading', { name: 'Button' })).toBeVisible();
+    await page.getByRole('button', { name: 'Composition' }).click();
+    await expect(page.locator('#button-demo-composition')).toBeFocused();
     await page.getByRole('link', { name: 'Configure registry' }).scrollIntoViewIfNeeded();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   });
