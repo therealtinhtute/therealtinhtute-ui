@@ -60,6 +60,82 @@ function rehypeScrollableTables() {
   return wrapTables;
 }
 
+function classList(value: unknown): string[] {
+  if (Array.isArray(value))
+    return value.filter((entry): entry is string => typeof entry === 'string');
+  return typeof value === 'string' ? value.split(/\s+/) : [];
+}
+
+function rehypeCopyableCodeBlocks() {
+  function wrapCodeBlocks(node: HastNode) {
+    node.children = node.children?.map((child) => {
+      if (
+        child.type === 'element' &&
+        child.tagName === 'pre' &&
+        classList(child.properties?.className ?? child.properties?.class).includes('shiki')
+      ) {
+        const properties = child.properties ?? {};
+        const language =
+          typeof properties.dataLanguage === 'string'
+            ? properties.dataLanguage
+            : typeof properties['data-language'] === 'string'
+              ? properties['data-language']
+              : 'code';
+        const shell = ['bash', 'shellscript', 'sh'].includes(language);
+        const style = typeof properties.style === 'string' ? properties.style : '';
+        const lightBackground = /(?:^|;)\s*--shiki-light-bg\s*:\s*([^;]+)/.exec(style)?.[1];
+        const darkBackground = /(?:^|;)\s*--shiki-dark-bg\s*:\s*([^;]+)/.exec(style)?.[1];
+        const inheritedStyle = [
+          lightBackground ? `--shiki-light-bg:${lightBackground.trim()}` : undefined,
+          darkBackground ? `--shiki-dark-bg:${darkBackground.trim()}` : undefined,
+        ]
+          .filter(Boolean)
+          .join(';');
+        return {
+          type: 'element',
+          tagName: 'div',
+          properties: {
+            className: ['docs-codeblock'],
+            dataLanguage: language,
+            ...(inheritedStyle ? { style: inheritedStyle } : {}),
+            ...(shell ? { dataWrapMobile: 'true' } : {}),
+          },
+          children: [
+            {
+              type: 'element',
+              tagName: 'div',
+              properties: { className: ['docs-codeblock-header'] },
+              children: [
+                {
+                  type: 'element',
+                  tagName: 'span',
+                  properties: { className: ['docs-codeblock-language'] },
+                  children: [{ type: 'text', value: language }],
+                },
+                {
+                  type: 'element',
+                  tagName: 'button',
+                  properties: {
+                    type: 'button',
+                    className: ['docs-code-copy'],
+                    ariaLabel: 'Copy code block',
+                  },
+                  children: [{ type: 'text', value: 'Copy' }],
+                },
+              ],
+            },
+            child,
+          ],
+        };
+      }
+      wrapCodeBlocks(child);
+      return child;
+    });
+  }
+
+  return wrapCodeBlocks;
+}
+
 /**
  * Server-side Markdown → HTML pipeline for docs content.
  *
@@ -95,12 +171,21 @@ export async function renderMarkdown(markdown: string): Promise<string> {
       defaultColor: false,
       inline: 'tailing-curly-colon',
       transformers: [
+        {
+          name: 'docs-codeblock-language',
+          pre(node) {
+            if (typeof this.options.lang === 'string') {
+              node.properties = { ...node.properties, dataLanguage: this.options.lang };
+            }
+          },
+        },
         transformerNotationDiff(),
         transformerNotationHighlight(),
         transformerNotationFocus(),
         transformerNotationErrorLevel(),
       ],
     })
+    .use(rehypeCopyableCodeBlocks)
     .use(rehypeStringify)
     .process(markdown);
   return String(file);

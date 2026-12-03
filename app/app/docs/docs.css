@@ -86,7 +86,7 @@
   margin: 1rem 0;
   padding: 0.75rem 1rem;
   border: 1px solid var(--kumo-fill);
-  border-radius: 6px;
+  border-radius: 4px;
   font-size: 0.8125rem;
   line-height: 1.4;
   /* Long lines scroll inside the block instead of widening the page. */
@@ -99,6 +99,124 @@
 
 html[data-mode='dark'] .mono-prose pre.shiki {
   background-color: var(--shiki-dark-bg);
+}
+
+.mono-prose .docs-codeblock {
+  position: relative;
+  margin: 1rem 0;
+  overflow: hidden;
+  border: 1px solid var(--kumo-fill);
+  border-radius: 4px;
+  background: var(--shiki-light-bg, var(--kumo-base));
+}
+
+.mono-prose .docs-codeblock[data-scrollable]:not([data-scrolled-end])::after {
+  content: '';
+  position: absolute;
+  top: 2.25rem;
+  right: 0;
+  bottom: 0;
+  width: 2rem;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--shiki-light-bg, var(--kumo-base)));
+}
+
+html[data-mode='dark']
+  .mono-prose
+  .docs-codeblock[data-scrollable]:not([data-scrolled-end])::after {
+  background: linear-gradient(to right, transparent, var(--shiki-dark-bg, var(--kumo-base)));
+}
+
+html[data-mode='dark'] .mono-prose .docs-codeblock {
+  background: var(--shiki-dark-bg, var(--kumo-base));
+}
+
+.mono-prose .docs-codeblock-header {
+  display: flex;
+  min-height: 2.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.25rem 0.375rem 0.25rem 0.75rem;
+  border-bottom: 1px solid var(--kumo-hairline);
+  background: var(--kumo-base);
+}
+
+.mono-prose .docs-codeblock-language {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-color-kumo-subtle);
+}
+
+.mono-prose .docs-code-copy {
+  position: relative;
+  min-width: 2.75rem;
+  min-height: 1.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 4px;
+  appearance: none;
+  background: transparent;
+  color: var(--text-color-kumo-subtle);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  transition:
+    color var(--transition-duration-fast) var(--ease-standard),
+    background-color var(--transition-duration-fast) var(--ease-standard);
+}
+
+.mono-prose .docs-code-copy::before {
+  content: '';
+  position: absolute;
+  inset: -0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mono-prose .docs-code-copy {
+    transition: none;
+  }
+}
+
+.mono-prose .docs-code-copy:hover {
+  background: var(--kumo-interact);
+  color: var(--text-color-kumo-default);
+}
+
+.mono-prose .docs-code-copy:focus-visible {
+  outline: 2px solid var(--kumo-focus);
+  outline-offset: 2px;
+}
+
+.mono-prose .docs-code-copy[data-copied='true'] {
+  color: var(--text-color-kumo-success);
+}
+
+.mono-prose .docs-code-copy[data-copied='false'] {
+  color: var(--text-color-kumo-danger);
+}
+
+.mono-prose .docs-codeblock .shiki {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+@media (max-width: 639px) {
+  .mono-prose .docs-codeblock[data-wrap-mobile] .shiki {
+    white-space: pre-wrap;
+  }
+
+  .mono-prose .docs-codeblock[data-wrap-mobile] .shiki .line {
+    box-sizing: border-box;
+    padding-left: 1ch;
+    text-indent: -1ch;
+  }
+
+  .mono-prose .docs-codeblock[data-wrap-mobile] .shiki,
+  .mono-prose .docs-codeblock[data-wrap-mobile] .shiki * {
+    overflow-wrap: anywhere;
+  }
 }
 
 .mono-prose blockquote {

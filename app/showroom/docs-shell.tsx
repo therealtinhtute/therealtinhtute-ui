@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { DocsCopy } from '@/showroom/docs-copy';
 import { DocsToc } from '@/showroom/docs-toc';
 import { SiteBar, SiteBrand, SiteIndexLabel } from '@/showroom/site-frame';
 import { SkipLink } from '@/showroom/skip-link';
@@ -75,6 +76,7 @@ export function DocsShell({
           <article className="min-w-0 flex-1">
             {doc.headings.length > 0 && <DocsToc headings={doc.headings} collapsible />}
             <div className="mono-prose" dangerouslySetInnerHTML={{ __html: html }} />
+            <DocsCopy />
             <nav
               aria-label="Docs pages"
               className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-kumo-line pt-4 text-sm"
