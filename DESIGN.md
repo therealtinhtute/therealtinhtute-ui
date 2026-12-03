@@ -57,7 +57,7 @@ the light syntax colors do not need an override.
 ## Layout & Rhythm
 
 - Spacing unit: 4px (`0.25rem`) base increment
-- Radius: Default `0.625rem` (`10px`), scaled proportionally
+- Radius: Default `0.375rem` (`6px`), scaled proportionally
 - Elevation: Multi-layer subtle box shadows (`shadow-sm`, `shadow-md`)
 
 ## Motion & Transitions
