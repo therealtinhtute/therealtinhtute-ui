@@ -1,7 +1,7 @@
 {
   "name": "default",
   "description": "Default @tinhtute/design theme — Kumo palette with cyan primary, Archivo + Google Sans Code + Literata, light + dark.",
-  "radius": "0.625rem",
+  "radius": "0.375rem",
   "radiusScale": {
     "sm": 0.6,
     "md": 0.8,
