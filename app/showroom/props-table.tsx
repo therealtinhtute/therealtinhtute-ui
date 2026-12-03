@@ -98,7 +98,7 @@ function PropTypeValue({ propName, type }: { propName: string; type: string }) {
             type="button"
             aria-controls={typeId}
             aria-expanded={expanded}
-            aria-label={`${expanded ? 'Hide' : 'Show'} complete type for ${propName}`}
+            aria-label={`${expanded ? 'Hide type' : 'Full type'} for ${propName}`}
             className="min-h-5 rounded-xs px-1 font-mono text-2xs leading-5 text-kumo-link underline underline-offset-2 outline-hidden hover:text-kumo-default focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kumo-focus"
             onClick={() => setExpanded((current) => !current)}
           >

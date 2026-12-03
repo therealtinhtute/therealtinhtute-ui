@@ -174,14 +174,12 @@ test('reveals and copies complete prop types without mobile page overflow', asyn
     .getByRole('row')
     .filter({ has: page.getByRole('cell', { name: 'shape', exact: true }) })
     .first();
-  await expect(
-    shapeRow.getByRole('button', { name: 'Show complete type for shape' }),
-  ).toBeVisible();
+  await expect(shapeRow.getByRole('button', { name: 'Full type for shape' })).toBeVisible();
 
-  const disclosure = row.getByRole('button', { name: 'Show complete type for variant' });
+  const disclosure = row.getByRole('button', { name: 'Full type for variant' });
   await expect(disclosure).toHaveAttribute('aria-expanded', 'false');
   await disclosure.click();
-  await expect(row.getByRole('button', { name: 'Hide complete type for variant' })).toHaveAttribute(
+  await expect(row.getByRole('button', { name: 'Hide type for variant' })).toHaveAttribute(
     'aria-expanded',
     'true',
   );
