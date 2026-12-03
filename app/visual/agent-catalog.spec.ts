@@ -126,6 +126,62 @@ test('serves a plain-text agent index and full component reference', async ({ re
   expect(fullText).toContain('Default: secondary.');
 });
 
+test('reveals and copies complete prop types without mobile page overflow', async ({
+  page,
+  context,
+  request,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 320, height: 800 });
+
+  const response = await request.get('/agent-catalog.json');
+  expect(response.ok()).toBeTruthy();
+  const { items }: { items: CatalogItem[] } = await response.json();
+  const variantType =
+    '"primary" | "secondary" | "destructive" | "outline" | "ghost" | "secondary-destructive"';
+  const variantProp = items
+    .find(({ slug }) => slug === 'button')
+    ?.props.find(({ displayName }) => displayName === 'Button')
+    ?.props.find(({ name }) => name === 'variant');
+  expect(variantProp?.type).toBe(variantType);
+  expect(variantProp?.type).not.toContain('…');
+  const toastManagerType = items
+    .find(({ slug }) => slug === 'toasty')
+    ?.props.flatMap(({ props }) => props)
+    .find(({ name }) => name === 'toastManager')?.type;
+  expect(toastManagerType).toContain('promise: <T>(promise: Promise<T>');
+  expect(toastManagerType).not.toContain('Promise<...>');
+
+  await page.goto('/#button');
+  await page.getByRole('tab', { name: 'Props' }).click();
+  const panel = page.getByRole('tabpanel', { name: 'Props' });
+  const row = panel
+    .getByRole('row')
+    .filter({ has: page.getByRole('cell', { name: 'variant', exact: true }) })
+    .first();
+
+  const shapeRow = panel
+    .getByRole('row')
+    .filter({ has: page.getByRole('cell', { name: 'shape', exact: true }) })
+    .first();
+  await expect(
+    shapeRow.getByRole('button', { name: 'Show complete type for shape' }),
+  ).toBeVisible();
+
+  const disclosure = row.getByRole('button', { name: 'Show complete type for variant' });
+  await expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+  await disclosure.click();
+  await expect(row.getByRole('button', { name: 'Hide complete type for variant' })).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
+
+  await row.getByRole('button', { name: 'Copy complete type for variant' }).click();
+  await expect(row.getByText('Copied', { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(variantType);
+  expect(await page.getByRole('main').evaluate((el) => el.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
 test('preserves constant, array and object defaults in the catalog and Props tab', async ({
   page,
   request,
