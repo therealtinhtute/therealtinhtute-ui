@@ -5,9 +5,15 @@ the install command. Start with the [Button demo](/#button).
 
 ## Configuration
 
-In your React + Tailwind project, run `pnpm dlx shadcn init` if you do not
-have a `components.json` yet. Merge this entry into `registries`, keeping the
-rest of your configuration and any other registries:
+In your React + Tailwind project, create a `components.json` if you do not
+have one yet:
+
+```bash
+pnpm dlx shadcn init
+```
+
+Merge this entry into `registries`, keeping the rest of your configuration and
+any other registries:
 
 ```json
 {

@@ -188,4 +188,56 @@ test.describe('compact docs', () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     });
   }
+
+  for (const { width, colorScheme } of [
+    { width: 320, colorScheme: 'dark' },
+    { width: 390, colorScheme: 'light' },
+  ] as const) {
+    test(`copies every getting-started block without overflow at ${width}px in ${colorScheme} mode`, async ({
+      page,
+      context,
+    }) => {
+      await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+      await page.emulateMedia({ colorScheme });
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/docs');
+
+      const blocks = page.locator('.docs-codeblock');
+      await expect(blocks).toHaveCount(4);
+      await expect(blocks.locator('.docs-code-copy').first()).toHaveAccessibleName(
+        'Copy code block',
+      );
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      const shellOverflows = await blocks
+        .locator('pre')
+        .evaluateAll((nodes) =>
+          nodes
+            .filter((node) => ['bash', 'shellscript', 'sh'].includes(node.dataset.language ?? ''))
+            .map((node) => node.scrollWidth - node.clientWidth),
+        );
+      expect(Math.max(...shellOverflows)).toBeLessThanOrEqual(1);
+      const configBlock = blocks.nth(1);
+      const config = configBlock.locator('pre');
+      expect(await config.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeGreaterThan(
+        0,
+      );
+      await expect(configBlock).toHaveAttribute('data-scrollable', '');
+      await config.evaluate((node) => {
+        node.scrollLeft = node.scrollWidth;
+      });
+      await expect(configBlock).toHaveAttribute('data-scrolled-end', '');
+
+      const status = page.locator('.docs-copy-status');
+      for (let index = 0; index < 4; index += 1) {
+        const block = blocks.nth(index);
+        const expected = await block.locator('pre').textContent();
+        const copy = block.locator('.docs-code-copy');
+        await expect(async () => {
+          await copy.tap();
+          await expect(status).toHaveText('Code copied to clipboard', { timeout: 500 });
+        }).toPass();
+        await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(expected);
+      }
+    });
+  }
 });
