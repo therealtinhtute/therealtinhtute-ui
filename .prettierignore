@@ -14,7 +14,7 @@ app/public/r/
 
 # vendored skill installs (managed by skill installers, not repo source)
 .claude/
-.agents/skills/unslop/
+.agents/skills/
 .github/agents/
 .github/skills/
 .github/hooks/
