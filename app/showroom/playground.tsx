@@ -339,7 +339,7 @@ export function Playground({ catalog }: { catalog: ShowroomCatalogItem[] }) {
                             >
                               Configure the registry
                             </Link>
-                            {codePayload && (
+                            {codePayload?.item.example && (
                               <CopyForAgent key={codePayload.item.slug} item={codePayload.item} />
                             )}
                             {codePayload ? (

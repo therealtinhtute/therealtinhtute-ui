@@ -54,6 +54,20 @@ test('keeps highlighted demo source out of the initial showroom HTML', async ({ 
   expect(payload.item.example).toContain('export default function Demo');
 });
 
+test('only offers agent copy for curated examples', async ({ page }) => {
+  await page.goto('/#grid');
+  await page.getByRole('tab', { name: 'Code' }).click();
+  const gridPanel = page.getByRole('tabpanel', { name: 'Code' });
+  await expect(gridPanel.getByText('grid.tsx')).toBeVisible();
+  await expect(gridPanel.getByRole('button', { name: 'Copy for agent' })).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Button', exact: true }).click();
+  await page.getByRole('tab', { name: 'Code' }).click();
+  await expect(
+    page.getByRole('tabpanel', { name: 'Code' }).getByRole('button', { name: 'Copy for agent' }),
+  ).toBeVisible();
+});
+
 test('catalog matches registry items and links to executable pilot demos', async ({
   request,
   page,
