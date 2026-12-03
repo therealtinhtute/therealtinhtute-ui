@@ -176,7 +176,7 @@ test('finds a pilot by alias and copies the catalog example and documented props
   expect(copied).toContain('pnpm dlx shadcn add @tinhtute/button');
   expect(copied).toContain('Default: secondary.');
   expect(copied).toContain('Default: ghost.');
-  expect(copied).toContain("import { Button } from '@/components/ui/button';");
+  expect(copied).toContain("import { Button, LinkButton } from '@/components/ui/button';");
   expect(copied).toContain('Use when:');
 });
 
