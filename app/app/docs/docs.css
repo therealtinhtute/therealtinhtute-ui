@@ -107,7 +107,7 @@ html[data-mode='dark'] .mono-prose pre.shiki {
   overflow: hidden;
   border: 1px solid var(--kumo-fill);
   border-radius: 4px;
-  background: var(--shiki-light-bg);
+  background: var(--shiki-light-bg, var(--kumo-base));
 }
 
 .mono-prose .docs-codeblock[data-scrollable]:not([data-scrolled-end])::after {
@@ -118,17 +118,17 @@ html[data-mode='dark'] .mono-prose pre.shiki {
   bottom: 0;
   width: 2rem;
   pointer-events: none;
-  background: linear-gradient(to right, transparent, var(--shiki-light-bg));
+  background: linear-gradient(to right, transparent, var(--shiki-light-bg, var(--kumo-base)));
 }
 
 html[data-mode='dark']
   .mono-prose
   .docs-codeblock[data-scrollable]:not([data-scrolled-end])::after {
-  background: linear-gradient(to right, transparent, var(--shiki-dark-bg));
+  background: linear-gradient(to right, transparent, var(--shiki-dark-bg, var(--kumo-base)));
 }
 
 html[data-mode='dark'] .mono-prose .docs-codeblock {
-  background: var(--shiki-dark-bg);
+  background: var(--shiki-dark-bg, var(--kumo-base));
 }
 
 .mono-prose .docs-codeblock-header {

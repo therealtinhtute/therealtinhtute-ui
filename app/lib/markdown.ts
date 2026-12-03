@@ -82,12 +82,22 @@ function rehypeCopyableCodeBlocks() {
               ? properties['data-language']
               : 'code';
         const shell = ['bash', 'shellscript', 'sh'].includes(language);
+        const style = typeof properties.style === 'string' ? properties.style : '';
+        const lightBackground = /(?:^|;)\s*--shiki-light-bg\s*:\s*([^;]+)/.exec(style)?.[1];
+        const darkBackground = /(?:^|;)\s*--shiki-dark-bg\s*:\s*([^;]+)/.exec(style)?.[1];
+        const inheritedStyle = [
+          lightBackground ? `--shiki-light-bg:${lightBackground.trim()}` : undefined,
+          darkBackground ? `--shiki-dark-bg:${darkBackground.trim()}` : undefined,
+        ]
+          .filter(Boolean)
+          .join(';');
         return {
           type: 'element',
           tagName: 'div',
           properties: {
             className: ['docs-codeblock'],
             dataLanguage: language,
+            ...(inheritedStyle ? { style: inheritedStyle } : {}),
             ...(shell ? { dataWrapMobile: 'true' } : {}),
           },
           children: [
